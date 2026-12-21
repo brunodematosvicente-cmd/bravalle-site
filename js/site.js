@@ -10,6 +10,10 @@ var CONFIG = {
     TEMPLATE_CLIENTE: 'template_zixrl78',  // ex.: 'template_cliente'  (confirmação para o cliente)
     PUBLIC_KEY: 'bpGJw0cwAChY8_2Cj'       // Account > General > Public Key
   },
+  SUPABASE: {
+    URL: 'https://ubmdhwpizqgdelvrnuxg.supabase.co',   // projeto Supabase dos pedidos
+    KEY: 'sb_publishable_9A5usFLgNMfgiNyRqEFd2g_bZxscGM0' // chave pública (pode ficar no site)
+  },
   CONTATO: {
     CREA: '',              // ex.: '5060000000'
     EMAIL: 'bravalleec@outlook.com',             // ex.: 'contato@bravalle.com.br'
@@ -213,17 +217,21 @@ var CONFIG = {
       'float t=clamp((.35*vU.x+vU.y)/1.1225,0.,1.);vec3 base=grad(t);float dif=max(dot(N,L),0.);float sp;vec3 col;' +
       'if(vF<.5){col=base*(.82+.28*dif);sp=pow(max(dot(N,H),0.),50.)*.35;' +
       'float d=((vW.x-uCen.x)+(vW.y-uCen.y)*.7)/uSc;float b=exp(-pow((d-uSheen)/.16,2.))*.16+exp(-pow((d-uSheen+.55)/.06,2.))*.08;col+=vec3(b);}' +
-      'else if(vF<1.5){col=mix(base,vec3(.75,.85,1.),.18)*(.7+.5*dif);sp=pow(max(dot(N,H),0.),24.)*.9;}' +
+      'else if(vF<1.5){col=mix(base,vec3(1.),.72)*(.8+.3*dif);sp=pow(max(dot(N,H),0.),24.)*.6;}' +
       'else if(vF<2.5){col=c3*(.55+.35*dif)+vec3(.02,.04,.1);sp=pow(max(dot(N,H),0.),30.)*.35;}' +
       'else{col=c3*.6;sp=0.;}' +
-      'float fr=pow(1.-max(dot(N,V),0.),3.);col+=vec3(.24,.55,1.)*fr*.25+vec3(sp);gl_FragColor=vec4(col,1.);}';
+      'float fr=pow(1.-max(dot(N,V),0.),3.);col+=vec3(1.)*fr*.18+vec3(sp);gl_FragColor=vec4(col,1.);}';
     function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
     var pr = gl.createProgram();
     gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
     var A = { P: gl.getAttribLocation(pr, 'aP'), N: gl.getAttribLocation(pr, 'aN'), U: gl.getAttribLocation(pr, 'aU'), F: gl.getAttribLocation(pr, 'aF') };
     var U = {}; ['uPr', 'uMo', 'c0', 'c1', 'c2', 'c3', 'uSt', 'uSheen', 'uEye', 'uCen', 'uSc'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
     var hex = function (h) { return [parseInt(h.substr(1, 2), 16) / 255, parseInt(h.substr(3, 2), 16) / 255, parseInt(h.substr(5, 2), 16) / 255]; };
-    var PAL = { navy: { c: ['#6f8ee6', '#3557bf', '#1d3a92', '#132a70'].map(hex), st: [.4, .7] }, blue: { c: ['#8cc4ff', '#2a86ff', '#0A64F5', '#0646c4'].map(hex), st: [.4, .75] } };
+    var PAL = { navy: { c: ['#22377a', '#142560', '#0B1A4A', '#071135'].map(hex), st: [.35, .7] }, blue: { c: ['#4d95ff', '#1f74ff', '#0A64F5', '#0750C8'].map(hex), st: [.35, .75] } };
+    // No topo escuro, as peças azul-marinho viram brancas (versão negativa do logo); no conteúdo claro, voltam ao marinho
+    var BRANCO = { c: ['#ffffff', '#f3f6fc', '#dfe7f5', '#aebcd6'].map(hex), st: [.35, .7] };
+    function escuro() { var h = (document.getElementById('inicio') || {}).offsetHeight || window.innerHeight; var y = window.scrollY || 0; return Math.max(0, Math.min(1, 1 - (y - h * .35) / (h * .4))); }
+    function mixPal(a, b, k) { return { c: a.c.map(function (c, i) { return [c[0] + (b.c[i][0] - c[0]) * k, c[1] + (b.c[i][1] - c[1]) * k, c[2] + (b.c[i][2] - c[2]) * k]; }), st: a.st }; }
     gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0);
 
     // matrizes (coluna principal)
@@ -255,11 +263,12 @@ var CONFIG = {
       gl.uniform3f(U.uEye, 0, 0, CAMZ);
       gl.uniform2f(U.uCen, gx, gy); gl.uniform1f(U.uSc, gs * ICON_W);
       gl.uniform1f(U.uSheen, st[6]);
+      var kEsc = escuro();
       meshes.forEach(function (m, i) {
         var o = 7 + i * 6;
         var M = mul(mul(mul(mul(G, T(m.cen[0] + st[o], m.cen[1] + st[o + 1], st[o + 2])), RY(st[o + 4])), RX(st[o + 3])), RZ(st[o + 5]));
         gl.uniformMatrix4fv(U.uMo, false, M);
-        var p = PAL[m.c]; gl.uniform3fv(U.c0, p.c[0]); gl.uniform3fv(U.c1, p.c[1]); gl.uniform3fv(U.c2, p.c[2]); gl.uniform3fv(U.c3, p.c[3]); gl.uniform3f(U.uSt, p.st[0], p.st[1], 0);
+        var p = m.c === 'navy' ? mixPal(PAL.navy, BRANCO, kEsc) : PAL[m.c]; gl.uniform3fv(U.c0, p.c[0]); gl.uniform3fv(U.c1, p.c[1]); gl.uniform3fv(U.c2, p.c[2]); gl.uniform3fv(U.c3, p.c[3]); gl.uniform3f(U.uSt, p.st[0], p.st[1], 0);
         gl.bindBuffer(gl.ARRAY_BUFFER, m.buf);
         gl.enableVertexAttribArray(A.P); gl.vertexAttribPointer(A.P, 3, gl.FLOAT, false, 36, 0);
         gl.enableVertexAttribArray(A.N); gl.vertexAttribPointer(A.N, 3, gl.FLOAT, false, 36, 12);
@@ -650,6 +659,20 @@ var CONFIG = {
     }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r; });
   }
   var configurado = function () { var E = CONFIG.EMAILJS; return !!(E.SERVICE_ID && E.TEMPLATE_INTERNO && E.PUBLIC_KEY); };
+  var sbConfigurado = function () { var S = CONFIG.SUPABASE; return !!(S && S.URL && S.KEY); };
+  // grava o pedido no banco e devolve o número oficial (BRV-AAAA-NNN)
+  function salvarPedido() {
+    var S = CONFIG.SUPABASE, d = cart.dados;
+    var itens = cart.itens.map(function (x) {
+      return { id: x.id, servico: SVC[x.id].nome, modalidade: x.modalidade, modalidade_rotulo: MOD[x.modalidade].rotulo, meses: x.modalidade === 'contrato' ? +x.meses : null };
+    });
+    var corpo = { p: { nome: d.nome, email: d.email, empresa: d.empresa, setor: d.setor, whatsapp: d.whatsapp || '', cidade_uf: d.cidade_uf || '', prazo: d.prazo || '', descricao: d.descricao, itens: itens } };
+    return fetch(S.URL.replace(/\/$/, '') + '/rest/v1/rpc/bv_criar_pedido', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', apikey: S.KEY },
+      body: JSON.stringify(corpo)
+    }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (num) { if (typeof num !== 'string' || !/^BRV-\d{4}-\d+$/.test(num)) throw new Error('resposta'); return num; });
+  }
 
   function enviar(btn) {
     var erro = $('[data-erro="envio"]'); erro.textContent = '';
@@ -664,12 +687,22 @@ var CONFIG = {
       btn.innerHTML = lbl; btn.classList.remove('is-busy'); btn.removeAttribute('aria-busy');
       cart.itens = []; cart.passo = 0; save(); mostrarOk();
     };
-    if (!configurado()) { setTimeout(function () { done(false); }, 500); return; }
+    if (!configurado() && !sbConfigurado()) { setTimeout(function () { done(false); }, 500); return; }
     if (!navigator.onLine) { falha(K.erros.sem_conexao); return; }
-    var num = btn._num || (btn._num = numeroPedido()), p = params(num, dh);
-    emailjs(CONFIG.EMAILJS.TEMPLATE_INTERNO, p)
-      .then(function () { return CONFIG.EMAILJS.TEMPLATE_CLIENTE ? emailjs(CONFIG.EMAILJS.TEMPLATE_CLIENTE, p).catch(function () { return null; }) : null; })
-      .then(function () { done(true); })
+    var salvo = false;
+    // 1) grava no banco (número oficial); 2) envia os e-mails. Basta um dos dois dar certo.
+    var etapaBanco = (sbConfigurado() && !btn._salvo)
+      ? salvarPedido().then(function (n) { btn._num = n; btn._salvo = true; salvo = true; }).catch(function () { return null; })
+      : Promise.resolve(btn._salvo ? (salvo = true) : null);
+    etapaBanco.then(function () {
+      var num = btn._num || (btn._num = numeroPedido()), p = params(num, dh);
+      if (!configurado()) { if (salvo) return true; throw new Error('sem envio'); }
+      return emailjs(CONFIG.EMAILJS.TEMPLATE_INTERNO, p)
+        .then(function () { return CONFIG.EMAILJS.TEMPLATE_CLIENTE ? emailjs(CONFIG.EMAILJS.TEMPLATE_CLIENTE, p).catch(function () { return null; }) : null; })
+        .then(function () { return true; })
+        .catch(function (e) { if (salvo) return true; throw e; });
+    })
+      .then(function () { btn._salvo = false; done(true); })
       .catch(function () { falha(navigator.onLine ? K.erros.envio_falhou : K.erros.sem_conexao); });
     function falha(msg) {
       btn.innerHTML = lbl; btn.classList.remove('is-busy'); btn.removeAttribute('aria-busy');
