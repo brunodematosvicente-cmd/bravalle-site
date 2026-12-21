@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bravalle Capacitação | Guias técnicos de via permanente em PDF</title>
+<meta name="description" content="22 guias técnicos em PDF sobre via permanente ferroviária: AMV, trilhos, dormentes, geometria, soldagem, ronda, PCM e fiscalização. Feitos por engenheiro de campo. R$ 37 cada.">
+<meta name="theme-color" content="#0B1A4A">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Bravalle Engenharia &amp; Consultoria">
+<meta property="og:title" content="Bravalle Capacitação | Guias técnicos de via permanente">
+<meta property="og:description" content="22 guias técnicos em PDF sobre via permanente ferroviária. R$ 37 cada, acesso imediato.">
+<meta property="og:image" content="assets/og-image.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>
+body.cap::before{display:none}
+body.cap{background:var(--bg)}
+.cap .topo{background:rgba(244,247,251,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.cap .topo__in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--hdr)}
+.cap .topo__logo img{height:40px;width:auto;display:block}
+.cap-menu{display:flex;gap:28px;align-items:center}
+.cap-menu a{color:var(--navy);font-weight:600;font-size:.9375rem;text-decoration:none}
+.cap-menu a:hover,.cap-menu a[aria-current]{color:var(--blue)}
+.cap-hero{padding:calc(var(--hdr) + 88px) 0 72px;background:radial-gradient(900px 600px at 85% 10%,rgba(10,100,245,.35) 0,transparent 60%),linear-gradient(160deg,#081436 0,#0B1A4A 55%,#0E2a78 100%);color:#fff}
+.cap-hero .eyebrow{color:var(--blue-2)}
+.cap-hero .eyebrow::before{background:var(--blue-2)}
+.cap-hero h1{font-size:var(--fs-xl);line-height:1.02;font-weight:800;letter-spacing:-.02em;text-transform:uppercase;max-width:14em;margin:0 0 24px}
+.cap-hero .lead{color:#C9D6F2}
+.cap-provas{display:flex;flex-wrap:wrap;gap:16px 40px;margin:40px 0 0;padding:0;list-style:none}
+.cap-provas strong{display:block;font-size:1.5rem;font-weight:800;color:#fff}
+.cap-provas span{font-size:.875rem;color:#C9D6F2}
+.cap-nav{position:sticky;top:var(--hdr);z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.cap-nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.cap-nav a{flex:none;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);color:var(--navy);font-weight:600;font-size:.875rem;text-decoration:none;white-space:nowrap}
+.cap-nav a:hover{border-color:var(--blue);color:var(--blue)}
+.cap-nav a span{color:var(--steel-2);margin-left:4px}
+.cap-serie{padding:72px 0 8px;scroll-margin-top:calc(var(--hdr) + 64px)}
+.cap-serie__topo{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:28px;padding-bottom:16px;border-bottom:2px solid var(--navy)}
+.cap-serie .h3{font-size:1.5rem;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;margin:0}
+.cap-serie__topo p{margin:0;color:var(--muted)}
+.cap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px;list-style:none;margin:0;padding:0}
+.cap-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.cap-card:hover{transform:translateY(-3px);box-shadow:0 1px 2px rgba(11,26,74,.06),0 20px 40px -14px rgba(11,26,74,.28)}
+.cap-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:var(--navy);display:block}
+.cap-card__body{display:flex;flex-direction:column;flex:1;padding:20px}
+.cap-card__cod{font-size:.75rem;font-weight:700;letter-spacing:.12em;color:var(--blue);margin:0 0 6px}
+.cap-card__nome{font-size:1.0625rem;line-height:1.3;font-weight:800;margin:0 0 10px}
+.cap-card__resumo{font-size:.875rem;line-height:1.55;color:var(--muted);margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.cap-card__meta{font-size:.75rem;color:var(--steel-2);margin:0 0 16px}
+.cap-card__compra{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cap-card__preco{font-size:1.5rem;font-weight:800;color:var(--navy)}
+.cap-card__preco small{font-size:.875rem}
+.cap-como{padding:96px 0}
+.cap-passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;list-style:none;margin:32px 0 0;padding:0;counter-reset:p}
+.cap-passos li{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;counter-increment:p}
+.cap-passos li::before{content:"0" counter(p);display:block;font-weight:800;font-size:1.5rem;color:var(--blue);margin-bottom:8px}
+.cap-passos h3{font-size:1rem;font-weight:800;margin:0 0 6px}
+.cap-passos p{font-size:.9375rem;color:var(--muted);margin:0}
+.cap-emp{background:var(--navy);color:#fff;padding:88px 0}
+.cap-emp .h2{color:#fff}
+.cap-emp .lead{color:#C9D6F2;margin-bottom:32px}
+.cap-emp .acoes{display:flex;flex-wrap:wrap;gap:12px}
+.cap-rodape{background:#06112f;color:#C9D6F2;padding:40px 0;font-size:.875rem}
+.cap-rodape .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.cap-rodape a{color:#fff}
+@media (max-width:760px){.cap-menu a:not(.cap-menu__cta){display:none}.cap .topo__logo img{height:28px}.cap .topo__in{width:min(1240px,100% - 32px)}.cap-menu__cta{--h:38px;padding:0 14px;font-size:.8125rem}.cap-hero h1{font-size:2.25rem}.cap-hero{padding-top:calc(var(--hdr) + 48px)}.cap-serie{padding-top:56px}}
+</style>
+</head>
+<body class="cap">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo is-solid">
+  <div class="wrap topo__in">
+    <a class="topo__logo" href="index.html" aria-label="Bravalle Engenharia &amp; Consultoria, página inicial"><img src="assets/logo-horizontal-premium.svg" alt="Bravalle Engenharia &amp; Consultoria" width="235" height="40"></a>
+    <nav class="cap-menu" aria-label="Principal">
+      <a href="index.html#servicos">Serviços</a>
+      <a href="capacitacao.html" aria-current="page">Capacitação</a>
+      <a href="index.html#contato">Contato</a>
+      <a class="btn btn--primary btn--sm cap-menu__cta" href="#catalogo">Ver guias</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+  <section class="cap-hero">
+    <div class="wrap">
+      <p class="eyebrow">Bravalle Capacitação</p>
+      <h1>Guias técnicos de via permanente</h1>
+      <p class="lead">Conteúdo prático, escrito por engenheiro de campo, para quem inspeciona, mantém e gerencia a via. Leia no celular ou imprima e leve para a obra.</p>
+      <ul class="cap-provas" aria-label="Destaques">
+        <li><strong>22 guias</strong><span>em 5 séries técnicas</span></li>
+        <li><strong>R$ 37</strong><span>por guia, pagamento único</span></li>
+        <li><strong>Acesso imediato</strong><span>PDF liberado após o pagamento</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="cap-nav" id="catalogo" aria-label="Séries">
+    <div class="wrap"><a href="#serie-amv">S&#233;rie AMV <span>9</span></a><a href="#serie-vp">S&#233;rie Via Permanente <span>7</span></a><a href="#serie-ron">S&#233;rie Ronda <span>2</span></a><a href="#serie-ges">S&#233;rie Gest&#227;o <span>3</span></a><a href="#serie-fer">S&#233;rie Ferramentas <span>1</span></a></div>
+  </nav>
+
+  <section class="cap-serie" id="serie-amv" aria-labelledby="t-amv"><div class="wrap"><div class="cap-serie__topo"><h2 class="h3" id="t-amv">S&#233;rie AMV</h2><p>Aparelhos de Mudan&#231;a de Via, dos fundamentos &#224; montagem. 9 guias.</p></div><ul class="cap-grid"><li class="cap-card"><img src="assets/BV-AMV-01-capa.png" alt="Capa do guia Guia do Aparelho de Manobra de AMV" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-AMV-01</p><h3 class="cap-card__nome">Guia do Aparelho de Manobra de AMV</h3><p class="cap-card__resumo">Guia t&#233;cnico completo e direto sobre o aparelho de manobra do AMV (Aparelho de Mudan&#231;a de Via), escrito para quem trabalha na via permanente.</p><p class="cap-card__meta">PDF · 18 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/NjCzROn" target="_blank" rel="noopener">Comprar</a></div></div></li><li class="cap-card"><img src="assets/BV-AMV-02-capa.png" alt="Capa do guia Fundamentos do AMV" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-AMV-02</p><h3 class="cap-card__nome">Fundamentos do AMV</h3><p class="cap-card__resumo">Guia t&#233;cnico de base sobre o AMV (Aparelho de Mudan&#231;a de Via), escrito para quem trabalha na via permanente e quer dominar a linguagem e a identifica&#231;&#227;o correta dos aparelhos.</p><p class="cap-card__meta">PDF · 15 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/xNoj0hO" target="_blank" rel="noopener">Comprar</a></div></div></li><li class="cap-card"><img src="assets/BV-AMV-03-capa.png" alt="Capa do guia Agulhas e Grade da Chave" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-AMV-03</p><h3 class="cap-card__nome">Agulhas e Grade da Chave</h3><p class="cap-card__resumo">Guia t&#233;cnico sobre a regi&#227;o mais sens&#237;vel do AMV (Aparelho de Mudan&#231;a de Via): a grade das agulhas, pe&#231;a por pe&#231;a.</p><p class="cap-card__meta">PDF · 15 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/hO88Rlk" target="_blank" rel="noopener">Comprar</a></div></div></li><li class="cap-card"><img src="assets/BV-AMV-04-capa.png" alt="Capa do guia Jacar&#233; e Contratrilho" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-AMV-04</p><h3 class="cap-card__nome">Jacar&#233; e Contratrilho</h3><p class="cap-card__resumo">Guia t&#233;cnico sobre o cruzamento do AMV (Aparelho de Mudan&#231;a de Via): o jacar&#233; e o contratrilho, as duas pe&#231;as que garantem a passagem segura da roda pela falha do trilho.</p><p class="cap-card__meta">PDF · 15 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/hrZN4vs" target="_blank" rel="noopener">Comprar</a></div></div></li><li class="cap-card"><img src="assets/BV-AMV-05-capa.png" alt="Capa do guia Cotas de Salvaguarda em AMV" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-AMV-05</p><h3 class="cap-card__nome">Cotas de Salvaguarda em AMV</h3><p class="cap-card__resumo">Guia t&#233;cnico que explica as cotas de salvaguarda do AMV (Aparelho de Mudan&#231;a de Via): de onde cada cota vem, por que existe e como as cotas se relacionam entre si.</p><p class="cap-card__meta">PDF · 14 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/oZDxS3e" target="_blank" rel="noopener">Comprar</a></div></div></li><li class="cap-card"><img src="assets/BV-AMV-06-capa.png" alt="Capa do guia Inspe&#231;&#227;o de AMV" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-AMV-06</p><h3 class="cap-card__nome">Inspe&#231;&#227;o de AMV</h3><p class="cap-card__resumo">Guia t&#233;cnico para inspecionar um AMV (Aparelho de Mudan&#231;a de Via) do come&#231;o ao fim: o que olhar, o que medir, em que ordem, com quais instrumentos e como registrar.</p><p class="cap-card__meta">PDF · 17 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/KRc6rJ6" target="_blank" rel="noopener">Comprar</a></div></div></li><li class="cap-card"><img src="assets/BV-AMV-07-capa.png" alt="Capa do guia Manuten&#231;&#227;o de AMV" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-AMV-07</p><h3 class="cap-card__nome">Manuten&#231;&#227;o de AMV</h3><p class="cap-card__resumo">Guia t&#233;cnico com os principais servi&#231;os de manuten&#231;&#227;o do AMV (Aparelho de Mudan&#231;a de Via): o que &#233; cada servi&#231;o, quando fazer, a sequ&#234;ncia de execu&#231;&#227;o e os cuidados que garantem qualidade e seguran&#231;a.</p><p class="cap-card__meta">PDF · 17 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/y8lPjUV" target="_blank" rel="noopener">Comprar</a></div></div></li><li class="cap-card"><img src="assets/BV-AMV-08-capa.png" alt="Capa do guia Montagem de AMV" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-AMV-08</p><h3 class="cap-card__nome">Montagem de AMV</h3><p class="cap-card__resumo">Guia t&#233;cnico que mostra a montagem de um AMV (Aparelho de Mudan&#231;a de Via) do come&#231;o ao fim, em linha nova ou em linha com tr&#225;fego, na ordem real da obra.</p><p class="cap-card__meta">PDF · 15 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/HI5tbxM" target="_blank" rel="noopener">Comprar</a></div></div></li><li class="cap-card"><img src="assets/BV-AMV-09-capa.png" alt="Capa do guia Aparelhos Especiais de Via" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-AMV-09</p><h3 class="cap-card__nome">Aparelhos Especiais de Via</h3><p class="cap-card__resumo">Guia t&#233;cnico sobre os aparelhos especiais de via: os conjuntos que v&#227;o al&#233;m do AMV simples e concentram chaves, jacar&#233;s e contratrilhos em pouco espa&#231;o.</p><p class="cap-card__meta">PDF · 15 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/gYqQpQT" target="_blank" rel="noopener">Comprar</a></div></div></li></ul></div></section><section class="cap-serie" id="serie-vp" aria-labelledby="t-vp"><div class="wrap"><div class="cap-serie__topo"><h2 class="h3" id="t-vp">S&#233;rie Via Permanente</h2><p>Trilhos, dormentes, lastro, geometria e soldagem. 7 guias.</p></div><ul class="cap-grid"><li class="cap-card"><img src="assets/BV-VP-01-capa.png" alt="Capa do guia A Via Permanente" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-VP-01</p><h3 class="cap-card__nome">A Via Permanente</h3><p class="cap-card__resumo">Guia de entrada na via permanente ferrovi&#225;ria.</p><p class="cap-card__meta">PDF · 16 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/bKnZ7ts" target="_blank" rel="noopener">Comprar</a></div></div></li><li class="cap-card"><img src="assets/BV-VP-02-capa.png" alt="Capa do guia Trilhos" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-VP-02</p><h3 class="cap-card__nome">Trilhos</h3><p class="cap-card__resumo">Guia t&#233;cnico sobre o trilho ferrovi&#225;rio, a pe&#231;a mais cara e mais solicitada da via.</p><p class="cap-card__meta">PDF · 15 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/LcMZvKe" target="_blank" rel="noopener">Comprar</a></div></div></li><li class="cap-card"><img src="assets/BV-VP-03-capa.png" alt="Capa do guia Dormentes e Fixa&#231;&#245;es" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-VP-03</p><h3 class="cap-card__nome">Dormentes e Fixa&#231;&#245;es</h3><p class="cap-card__resumo">Guia t&#233;cnico sobre dormentes e fixa&#231;&#245;es ferrovi&#225;rias, as pe&#231;as que seguram o trilho, mant&#234;m a bitola e passam a carga para o lastro.</p><p class="cap-card__meta">PDF · 15 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/nBv9t9v" target="_blank" rel="noopener">Comprar</a></div></div></li><li class="cap-card"><img src="assets/BV-VP-04-capa.png" alt="Capa do guia Lastro, Plataforma e Drenagem" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-VP-04</p><h3 class="cap-card__nome">Lastro, Plataforma e Drenagem</h3><p class="cap-card__resumo">Guia t&#233;cnico sobre a base da via ferrovi&#225;ria: lastro, sublastro, plataforma e drenagem.</p><p class="cap-card__meta">PDF · 15 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/TOU1eLr" target="_blank" rel="noopener">Comprar</a></div></div></li><li class="cap-card"><img src="assets/BV-VP-05-capa.png" alt="Capa do guia Geometria da Via" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-VP-05</p><h3 class="cap-card__nome">Geometria da Via</h3><p class="cap-card__resumo">Guia t&#233;cnico sobre a geometria da via ferrovi&#225;ria: a forma da via no espa&#231;o, que define se o trem passa de forma suave e segura ou corre risco de descarrilar.</p><p class="cap-card__meta">PDF · 15 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/0U0Gs6z" target="_blank" rel="noopener">Comprar</a></div></div></li><li class="cap-card"><img src="assets/BV-VP-06-capa.png" alt="Capa do guia Soldagem Aluminot&#233;rmica" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-VP-06</p><h3 class="cap-card__nome">Soldagem Aluminot&#233;rmica</h3><p class="cap-card__resumo">Guia t&#233;cnico sobre a soldagem aluminot&#233;rmica de trilhos, o modo mais usado de unir trilhos no campo.</p><p class="cap-card__meta">PDF · 16 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/dJTrpCx" target="_blank" rel="noopener">Comprar</a></div></div></li><li class="cap-card"><img src="assets/BV-VP-07-capa.png" alt="Capa do guia Trilho Longo Soldado" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-VP-07</p><h3 class="cap-card__nome">Trilho Longo Soldado</h3><p class="cap-card__resumo">Guia t&#233;cnico sobre o trilho longo soldado (TLS).</p><p class="cap-card__meta">PDF · 15 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/l3xQ3gq" target="_blank" rel="noopener">Comprar</a></div></div></li></ul></div></section><section class="cap-serie" id="serie-ron" aria-labelledby="t-ron"><div class="wrap"><div class="cap-serie__topo"><h2 class="h3" id="t-ron">S&#233;rie Ronda</h2><p>Inspe&#231;&#227;o de rotina e classifica&#231;&#227;o de anomalias. 2 guias.</p></div><ul class="cap-grid"><li class="cap-card"><img src="assets/BV-RON-01-capa.png" alt="Capa do guia Ronda de Via Permanente" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-RON-01</p><h3 class="cap-card__nome">Ronda de Via Permanente</h3><p class="cap-card__resumo">Guia t&#233;cnico para quem percorre a via: o que observar em cada componente, como reconhecer as anomalias mais comuns e como registrar para que a corre&#231;&#227;o aconte&#231;a.</p><p class="cap-card__meta">PDF · 17 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/9cl2GEM" target="_blank" rel="noopener">Comprar</a></div></div></li><li class="cap-card"><img src="assets/BV-RON-02-capa.png" alt="Capa do guia Anomalias por Criticidade" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-RON-02</p><h3 class="cap-card__nome">Anomalias por Criticidade</h3><p class="cap-card__resumo">Guia t&#233;cnico para classificar as anomalias da via permanente e do AMV pela criticidade, com o m&#233;todo A, B e C: cr&#237;tica (n&#227;o liberar e comunicar na hora), programar ou acompanhar.</p><p class="cap-card__meta">PDF · 16 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/iK8gbhv" target="_blank" rel="noopener">Comprar</a></div></div></li></ul></div></section><section class="cap-serie" id="serie-ges" aria-labelledby="t-ges"><div class="wrap"><div class="cap-serie__topo"><h2 class="h3" id="t-ges">S&#233;rie Gest&#227;o</h2><p>Planejamento, PCM e fiscaliza&#231;&#227;o de servi&#231;os de via. 3 guias.</p></div><ul class="cap-grid"><li class="cap-card"><img src="assets/BV-GES-01-capa.png" alt="Capa do guia Planejamento da Manuten&#231;&#227;o de Via" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-GES-01</p><h3 class="cap-card__nome">Planejamento da Manuten&#231;&#227;o de Via</h3><p class="cap-card__resumo">Guia pr&#225;tico de planejamento e controle da manuten&#231;&#227;o (PCM) de via permanente.</p><p class="cap-card__meta">PDF · 17 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/PSEZGns" target="_blank" rel="noopener">Comprar</a></div></div></li><li class="cap-card"><img src="assets/BV-GES-02-capa.png" alt="Capa do guia PCM por Equipamento: Linhas e AMVs" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-GES-02</p><h3 class="cap-card__nome">PCM por Equipamento: Linhas e AMVs</h3><p class="cap-card__resumo">Guia pr&#225;tico para organizar o Planejamento e Controle da Manuten&#231;&#227;o (PCM) da via permanente por equipamento: cada linha e cada AMV como um ativo, com cadastro, plano, ordens de servi&#231;o, hist&#243;rico, custo e indicadores pr&#243;prios.</p><p class="cap-card__meta">PDF · 16 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/roJGiTC" target="_blank" rel="noopener">Comprar</a></div></div></li><li class="cap-card"><img src="assets/BV-GES-03-capa.png" alt="Capa do guia Fiscaliza&#231;&#227;o de Servi&#231;os de Via" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-GES-03</p><h3 class="cap-card__nome">Fiscaliza&#231;&#227;o de Servi&#231;os de Via</h3><p class="cap-card__resumo">Guia pr&#225;tico para fiscalizar servi&#231;os de via permanente executados por equipes pr&#243;prias ou contratadas.</p><p class="cap-card__meta">PDF · 16 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/mi2sBCj" target="_blank" rel="noopener">Comprar</a></div></div></li></ul></div></section><section class="cap-serie" id="serie-fer" aria-labelledby="t-fer"><div class="wrap"><div class="cap-serie__topo"><h2 class="h3" id="t-fer">S&#233;rie Ferramentas</h2><p>Ferramentas manuais e m&#225;quinas port&#225;teis da via. 1 guia.</p></div><ul class="cap-grid"><li class="cap-card"><img src="assets/BV-FER-01-capa.png" alt="Capa do guia Ferramentas da Via Permanente" width="600" height="600" loading="lazy"><div class="cap-card__body"><p class="cap-card__cod">BV-FER-01</p><h3 class="cap-card__nome">Ferramentas da Via Permanente</h3><p class="cap-card__resumo">Guia pr&#225;tico sobre as ferramentas manuais e m&#225;quinas port&#225;teis da via permanente.</p><p class="cap-card__meta">PDF · 16 páginas · A4</p><div class="cap-card__compra"><span class="cap-card__preco">R$ 37<small>,00</small></span><a class="btn btn--primary btn--sm" href="https://pay.kiwify.com.br/CsQuxHi" target="_blank" rel="noopener">Comprar</a></div></div></li></ul></div></section>
+
+  <section class="cap-como" aria-labelledby="t-como">
+    <div class="wrap">
+      <p class="eyebrow">Como funciona</p>
+      <h2 class="h2" id="t-como">Compra simples, acesso na hora</h2>
+      <ol class="cap-passos">
+        <li><h3>Escolha o guia</h3><p>Clique em Comprar no guia que você precisa.</p></li>
+        <li><h3>Pague com segurança</h3><p>Pix, cartão ou boleto, pela Kiwify.</p></li>
+        <li><h3>Receba o acesso</h3><p>Você recebe por e-mail o acesso à área do aluno.</p></li>
+        <li><h3>Baixe o PDF</h3><p>Leia no celular, tablet ou computador, ou imprima.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cap-emp" aria-labelledby="t-emp">
+    <div class="wrap">
+      <p class="eyebrow">Para empresas</p>
+      <h2 class="h2" id="t-emp">Capacitação para a sua equipe</h2>
+      <p class="lead">Precisa treinar a equipe de via ou quer a coleção completa para a empresa, com nota fiscal? Fale com a Bravalle e receba uma proposta.</p>
+      <div class="acoes">
+        <a class="btn btn--white" href="index.html#orcamento">Solicitar proposta</a>
+        <a class="btn btn--line-w" href="index.html#servicos">Conhecer a consultoria</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="cap-rodape">
+  <div class="wrap">
+    <p>© Bravalle Engenharia &amp; Consultoria · Do campo à decisão.</p>
+    <p><a href="index.html">Voltar ao site</a></p>
+  </div>
+</footer>
+</body>
+</html>
