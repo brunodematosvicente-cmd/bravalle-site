@@ -6,7 +6,7 @@
 var CONFIG = {
   EMAILJS: {
     SERVICE_ID: 'service_xzuoby9',        // ex.: 'service_xxxxxxx'
-    TEMPLATE_INTERNO: 'template_ylk0koc',  // ex.: 'template_pedido'   (e-mail para o Bruno)
+    TEMPLATE_INTERNO: 'template_ylk0koc',  // ex.: 'template_pedido'   (e-mail interno da Bravalle)
     TEMPLATE_CLIENTE: 'template_zixrl78',  // ex.: 'template_cliente'  (confirmação para o cliente)
     PUBLIC_KEY: 'bpGJw0cwAChY8_2Cj'       // Account > General > Public Key
   },
