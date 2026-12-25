@@ -669,3 +669,9 @@ body::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--hero
 .agenda__ok{margin-top:20px;padding:20px;border-radius:12px;background:#E6EEFC;display:flex;flex-direction:column;gap:4px;color:var(--navy)}
 .agenda [hidden]{display:none!important}
 @media (max-width:900px){.grid--agenda{grid-template-columns:1fr}.contrat{grid-template-columns:1fr}.agenda{padding:28px 20px}}
+
+/* ajustes de celular: rodape dentro da tela, menu legivel, campo de data igual aos outros */
+@media (max-width:640px){.rodape__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rodape__grid a{overflow-wrap:anywhere;white-space:normal}}
+@media (max-width:960px){.topo:not(.is-solid) .menu a{color:var(--navy)}}
+input[type=date]{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid #C5CFDC;background:#fff;font:inherit;color:inherit}
+@media (max-width:380px){.topo__logo svg{width:130px;height:auto}}
