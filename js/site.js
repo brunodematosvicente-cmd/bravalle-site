@@ -55,7 +55,7 @@ var CONFIG = {
     if (t === 'whatsapp' && waDigits) { a.href = waLink(); a.target = '_blank'; a.rel = 'noopener'; }
     if (t === 'linkedin' && C.LINKEDIN) { a.href = C.LINKEDIN; a.target = '_blank'; a.rel = 'noopener'; }
   });
-  $$('[data-wa]').forEach(function (a) { a.href = waLink(); });
+  $$('[data-wa]').forEach(function (a) { if (waDigits) { a.href = waLink(); a.hidden = false; } else { a.hidden = true; } });
   if (reduce) { var av = $('#aviso-movimento'); if (av) av.hidden = false; }
 
   /* ---------------------------------------------------------- topo / menu */
