@@ -66,9 +66,9 @@
     var S = CONFIG.SUPABASE;
     return post(S.URL.replace(/\/$/, '') + '/rest/v1/rpc/bv_criar_pedido', { apikey: S.KEY }, {
       p: {
-        nome: d.nome, email: d.email, empresa: d.empresa, setor: 'Agendamento de reunião', whatsapp: d.whatsapp,
+        nome: d.nome, email: d.email, empresa: d.empresa, setor: 'Agendamento', whatsapp: d.whatsapp,
         cidade_uf: d.local, prazo: d.quando, descricao: d.descricao,
-        itens: [{ id: 'reuniao', servico: 'Reunião inicial (30 min)', modalidade: 'reuniao', modalidade_rotulo: d.tipo, meses: null }]
+        itens: [{ id: 'agendamento', servico: 'Reunião inicial (30 min)', modalidade: 'agendamento', modalidade_rotulo: d.tipo, meses: null }]
       }
     }).then(function (r) { return r.json(); })
       .then(function (n) { if (typeof n !== 'string' || !/^BRV-\d{4}-\d+$/.test(n)) throw new Error('resposta'); return n; });
@@ -82,7 +82,7 @@
       service_id: E.SERVICE_ID, template_id: modelo, user_id: E.PUBLIC_KEY,
       template_params: {
         numero: numero, data_hora: br(iso(a)) + ' ' + p2(a.getHours()) + ':' + p2(a.getMinutes()),
-        nome: d.nome, email: d.email, empresa: d.empresa, setor: 'Agendamento de reunião',
+        nome: d.nome, email: d.email, empresa: d.empresa, setor: 'Agendamento',
         whatsapp: d.whatsapp || 'Não informado', cidade_uf: d.local || 'Não informado', prazo: d.quando, descricao: d.descricao,
         servicos_html: '<tr>' + linha + vazio + vazio + vazio + '</tr>', servicos_cliente_html: '<tr>' + linha + '</tr>',
         servicos_texto: 'Reunião inicial (30 min) – ' + d.tipo, qtd_servicos: '1', reply_to: d.email, to_email: d.email,
