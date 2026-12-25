@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/capacitacao.html", "destination": "/guias", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/guias", "destination": "/capacitacao.html" }
+  ]
+}
