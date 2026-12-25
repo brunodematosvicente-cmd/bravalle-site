@@ -74,21 +74,21 @@
       .then(function (n) { if (typeof n !== 'string' || !/^BRV-\d{4}-\d+$/.test(n)) throw new Error('resposta'); return n; });
   }
   function email(modelo, d, numero) {
-    var E = CONFIG.EMAILJS, C = CONFIG.CONTATO, a = new Date(), base = location.origin + '/';
+    var E = CONFIG.EMAILJS, C = CONFIG.CONTATO, a = new Date(), base = location.origin + '/', cliente = modelo === E.TEMPLATE_CLIENTE;
     var td = '<td style="padding:10px 12px;border-bottom:1px solid #D9E0EA;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#0B1A4A;">';
     var linha = td + '<strong>Reunião inicial (30 min)</strong></td>' + td + esc(d.tipo) + '</td>' + td + '–</td>';
     var vazio = td + '&nbsp;</td>', assunto = 'Pedido de reunião ' + numero + ' – ' + d.empresa;
     return post('https://api.emailjs.com/api/v1.0/email/send', {}, {
-      service_id: E.SERVICE_ID, template_id: modelo, user_id: E.PUBLIC_KEY,
+      service_id: cliente ? E.SERVICE_CLIENTE : E.SERVICE_ID, template_id: modelo, user_id: E.PUBLIC_KEY,
       template_params: {
-        numero: numero, data_hora: br(iso(a)) + ' ' + p2(a.getHours()) + ':' + p2(a.getMinutes()),
+        r: cliente ? '1' : '', numero: numero, data_hora: br(iso(a)) + ' ' + p2(a.getHours()) + ':' + p2(a.getMinutes()),
         nome: d.nome, email: d.email, empresa: d.empresa, setor: 'Agendamento',
         whatsapp: d.whatsapp || 'Não informado', cidade_uf: d.local || 'Não informado', prazo: d.quando, descricao: d.descricao,
         servicos_html: '<tr>' + linha + vazio + vazio + vazio + '</tr>', servicos_cliente_html: '<tr>' + linha + '</tr>',
         servicos_texto: 'Reunião inicial (30 min) – ' + d.tipo, qtd_servicos: '1', reply_to: d.email, to_email: d.email,
         assunto_interno: assunto, assunto_cliente: 'Recebemos seu pedido de reunião ' + numero + ' | Bravalle',
         responder_url: 'mailto:' + encodeURIComponent(d.email) + '?subject=' + encodeURIComponent('Re: ' + assunto),
-        logo_url: base + 'assets/logo-email.png', site_url: base, crea: C.CREA, email_empresa: C.EMAIL, whatsapp_empresa: C.WHATSAPP
+        logo_url: base + (cliente ? 'assets/logo-email-branco.png' : 'assets/logo-email.png'), site_url: base, crea: C.CREA, email_empresa: C.EMAIL, whatsapp_empresa: C.WHATSAPP
       }
     });
   }

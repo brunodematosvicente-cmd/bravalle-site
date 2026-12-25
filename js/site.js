@@ -6,6 +6,7 @@
 var CONFIG = {
   EMAILJS: {
     SERVICE_ID: 'service_xzuoby9',        // ex.: 'service_xxxxxxx'
+    SERVICE_CLIENTE: 'service_1lpydkj',   // e-mails ao cliente, enviados por contato@bravalle.com.br
     TEMPLATE_INTERNO: 'template_ylk0koc',  // ex.: 'template_pedido'   (e-mail interno da Bravalle)
     TEMPLATE_CLIENTE: 'template_zixrl78',  // ex.: 'template_cliente'  (confirmação para o cliente)
     PUBLIC_KEY: 'bpGJw0cwAChY8_2Cj'       // Account > General > Public Key
@@ -652,10 +653,11 @@ var CONFIG = {
     };
   }
   function emailjs(template, p) {
-    var E = CONFIG.EMAILJS;
+    var E = CONFIG.EMAILJS, cliente = template === E.TEMPLATE_CLIENTE;
+    if (cliente) p = Object.assign({}, p, { r: '1', logo_url: p.logo_url.replace('logo-email.png', 'logo-email-branco.png') });
     return fetch('https://api.emailjs.com/api/v1.0/email/send', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ service_id: E.SERVICE_ID, template_id: template, user_id: E.PUBLIC_KEY, template_params: p })
+      body: JSON.stringify({ service_id: cliente ? E.SERVICE_CLIENTE : E.SERVICE_ID, template_id: template, user_id: E.PUBLIC_KEY, template_params: p })
     }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r; });
   }
   var configurado = function () { var E = CONFIG.EMAILJS; return !!(E.SERVICE_ID && E.TEMPLATE_INTERNO && E.PUBLIC_KEY); };
