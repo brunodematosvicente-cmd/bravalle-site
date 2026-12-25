@@ -42,6 +42,9 @@ label{display:block;font-weight:600;font-size:13px;margin:0 0 6px}
 .st--confirmado{background:#DDF5E9;color:#0B6E46}.st--realizado{background:#E6EEFC;color:#0B1A4A}.st--cancelado{background:#F3E2E0;color:#9B2B22}
 .ag-quando{background:#E6EEFC;border-radius:12px;padding:14px 16px;margin:10px 0 0;display:grid;gap:4px}
 .ag-quando b{font-size:16px}
+.dica{font-size:13px;color:var(--mut);margin:6px 0 0}
+.fixo{display:flex;gap:8px;align-items:center;font-weight:500;margin:8px 0 0}.fixo input{width:20px;height:20px;margin:0;accent-color:var(--ac);flex:none}
+.avisado{background:#DDF5E9;color:#0B5D3B;border-radius:8px;padding:10px 12px;font-size:14px;margin:0 0 12px}.avisado--mudou{background:#FFF1D6;color:#7A4800}
 
 .secoes{background:#0E2160;display:flex;gap:4px;padding:0 max(4vw,16px);overflow-x:auto}
 .sec{background:none;border:0;border-bottom:3px solid transparent;color:#AFC0E6;font:700 15px Montserrat,sans-serif;padding:14px 16px;cursor:pointer;white-space:nowrap}
@@ -259,7 +262,7 @@ const brl = (n) => n == null ? '' : Number(n).toLocaleString('pt-BR', { style: '
 const dt = (s) => new Date(s).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
 let sb = null, pedidos = [], filtro = 'todos', sel = null;
-let ST = ST_ORC;
+let ST = ST_ORC, linkFixo = '';
 
 if (!window.supabase) {
   document.body.innerHTML = '<p style="padding:24px">Não foi possível carregar o painel. Verifique a conexão e recarregue a página.</p>';
@@ -285,6 +288,7 @@ $('#f-login').addEventListener('submit', async (e) => {
 async function entrar(session) {
   const { data: adm } = await sb.rpc('bv_is_admin');
   if (!adm) { await sb.auth.signOut(); mostrar('login'); $('#e-login').textContent = 'Este usuário não tem acesso à Central da Bravalle.'; return; }
+  linkFixo = (session.user.user_metadata || {}).link_reuniao || '';
   $('#u-email').textContent = session.user.email;
   mostrar('painel');
   carregar(); mktCarregar();
@@ -380,40 +384,99 @@ function renderDetAg(p) {
   const waLink = wa ? 'https://wa.me/' + (wa.length <= 11 ? '55' + wa : wa) + '?text=' + encodeURIComponent(msg) : '';
   const mail = 'mailto:' + encodeURIComponent(p.email) + '?subject=' + encodeURIComponent(`Agendamento Bravalle – ${p.numero}`) + '&body=' + encodeURIComponent(msg);
   const pref = (p.prazo || '').replace(/^Data preferida:\s*/, '');
+  const it0 = (p.itens || [])[0] || {}, aviso = it0.aviso, dur = String(it0.duracao || (online ? 30 : 60));
+  const mudou = aviso && aviso.chave !== chaveAviso(p);
   $('#det').innerHTML = `
     <span class="ped__num">${esc(p.numero)}</span> <span class="st st--${esc(p.status)}">${esc(ST_AG[p.status] || p.status)}</span>
     <h2>${esc(p.empresa)}</h2><p class="mut" style="margin:0">Solicitado em ${esc(dt(p.criado_em))}</p>
     <div class="ag-quando"><span class="mut">${esc(formato(p))}${!online && p.cidade_uf ? ' · ' + esc(p.cidade_uf) : ''}</span><b>Preferência do cliente: ${esc(pref || 'Não informada')}</b>${quando ? `<span>Confirmado: <b>${esc(quando)}</b></span>` : ''}</div>
     <h3>Contato</h3>
     <dl class="dados"><dt>Nome</dt><dd>${esc(p.nome)}</dd><dt>E-mail</dt><dd>${esc(p.email)}</dd><dt>WhatsApp</dt><dd>${esc(p.whatsapp || 'Não informado')}</dd><dt>Formato</dt><dd>${esc(formato(p))}</dd>${!online ? `<dt>Local</dt><dd>${esc(p.cidade_uf || 'Não informado')}</dd>` : ''}</dl>
-    <div class="acoes"><a class="btn btn--pri" href="${esc(mail)}" style="color:#fff">Responder por e-mail</a>${waLink ? `<a class="btn" href="${esc(waLink)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</div>
+    <div class="acoes"><a class="btn" href="${esc(mail)}">Responder por e-mail</a>${waLink ? `<a class="btn" href="${esc(waLink)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</div>
     <h3>Assunto</h3><p class="desc">${esc(p.descricao)}</p>
     <h3>Confirmação</h3>
+    ${aviso ? `<p class="avisado${mudou ? ' avisado--mudou' : ''}">${mudou ? 'Os dados mudaram depois do último aviso. Envie de novo ao cliente.' : `Cliente avisado em ${esc(dt(aviso.em))}.`}</p>` : ''}
     <form class="form2" id="f-det" novalidate>
-      <div><label for="d-status">Status</label><select id="d-status">${Object.entries(ST_AG).map(([k, v]) => `<option value="${k}"${k === p.status ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></div>
       <div><label for="d-data">Data confirmada</label><input id="d-data" type="date" value="${esc(p.ag_data || '')}"></div>
-      <div><label for="d-hora">Horário</label><input id="d-hora" type="time" value="${esc(p.ag_hora || '')}"></div>
-      ${online ? `<div><label for="d-link">Link do Teams</label><input id="d-link" type="url" placeholder="https://teams.microsoft.com/..." value="${esc(p.ag_link || '')}"></div>` : '<div></div>'}
+      <div><label for="d-hora">Horário de início</label><input id="d-hora" type="time" value="${esc(p.ag_hora || '')}"></div>
+      <div><label for="d-dur">Duração</label><select id="d-dur">${DUR.map(([v, t]) => `<option value="${v}"${v === dur ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
+      <div><label for="d-status">Status</label><select id="d-status">${Object.entries(ST_AG).map(([k, v]) => `<option value="${k}"${k === p.status ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></div>
+      ${online ? `<div class="full"><label for="d-link">Link da reunião</label><input id="d-link" type="url" placeholder="https://teams..." value="${esc(p.ag_link || linkFixo)}">
+        <label class="fixo"><input id="d-fixo" type="checkbox"${linkFixo && (!p.ag_link || p.ag_link === linkFixo) ? ' checked' : ''}> Usar este link em todas as reuniões</label></div>` : ''}
       <div class="full"><label for="d-obs">Observações internas</label><textarea id="d-obs" rows="3" placeholder="Quem vai participar, pauta, próximos passos…">${esc(p.observacoes || '')}</textarea></div>
-      <div class="full acoes" style="margin:0;align-items:center"><button class="btn btn--pri" type="submit" id="b-salvar">Salvar</button><span id="m-det" role="status"></span></div>
+      <div class="full"><div class="acoes" style="margin:0;align-items:center"><button class="btn btn--pri" type="button" id="b-avisar">${aviso ? 'Enviar de novo ao cliente' : 'Confirmar e avisar o cliente'}</button><button class="btn" type="submit" id="b-salvar">Salvar sem avisar</button></div>
+        <p class="dica">O e-mail vai para ${esc(p.email)}, com cópia para ${esc(EMAIL_BV)}.</p><span id="m-det" role="status"></span></div>
     </form><div class="excluir"><button type="button" class="del" data-del>Excluir pedido</button><span class="del-conf" hidden>Excluir ${esc(p.numero)} de vez? Não dá para desfazer. <button type="button" class="del del--sim" data-del-sim="${esc(p.id)}">Sim, excluir</button> <button type="button" class="del del--nao" data-del-nao>Cancelar</button></span><span class="erro" data-del-erro></span></div>`;
-  $('#f-det').addEventListener('submit', (e) => { e.preventDefault(); salvarAg(p.id); });
+  $('#f-det').addEventListener('submit', (e) => { e.preventDefault(); salvarAg(p.id, false); });
+  $('#b-avisar').addEventListener('click', () => salvarAg(p.id, true));
 }
 
-async function salvarAg(id) {
-  const m = $('#m-det'), b = $('#b-salvar'), st = $('#d-status').value, data = $('#d-data').value || null;
-  if (st === 'confirmado' && !data) { m.className = 'erro'; m.textContent = 'Informe a data confirmada.'; return; }
-  const link = $('#d-link') ? $('#d-link').value.trim() : null;
-  if (link && !/^https:\/\//.test(link)) { m.className = 'erro'; m.textContent = 'O link precisa começar com https://'; return; }
-  b.disabled = true; m.className = 'mut'; m.textContent = 'Salvando…';
-  const { error } = await sb.from('bv_pedidos').update({ status: st, ag_data: data, ag_hora: $('#d-hora').value || null, ag_link: link || null, observacoes: $('#d-obs').value.trim() || null }).eq('id', id);
-  b.disabled = false;
-  if (error) { m.className = 'erro'; m.textContent = 'Não foi possível salvar. Tente de novo.'; return; }
-  m.className = 'salvo'; m.textContent = 'Salvo.';
+// ===== Confirmação da reunião =====
+const EMAIL_BV = 'bravalleec@outlook.com';
+const EJ = { service_id: 'service_xzuoby9', template_id: 'template_zixrl78', user_id: 'bpGJw0cwAChY8_2Cj' };
+const DUR = [['30', '30 minutos'], ['45', '45 minutos'], ['60', '1 hora'], ['90', '1 hora e 30'], ['120', '2 horas'], ['240', '4 horas']];
+const chaveAviso = (p) => [p.ag_data, p.ag_hora, p.ag_link || '', String((((p.itens || [])[0]) || {}).duracao || '')].join('|');
+
+function dadosEmail(p) {
+  const online = /teams/i.test(formato(p)), min = Number(p.itens[0].duracao);
+  const ini = new Date(`${p.ag_data}T${p.ag_hora}:00-03:00`), fim = new Date(ini.getTime() + min * 60000);
+  const br = (d, o) => d.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', ...o });
+  const horas = p.ag_hora + ' às ' + br(fim, { hour: '2-digit', minute: '2-digit' });
+  const tit = (online ? 'Reunião inicial' : 'Visita técnica') + ' – Bravalle e ' + p.empresa;
+  const local = online ? 'Online' : (p.cidade_uf || '');
+  const assunto = ((p.descricao || '').match(/Assunto:\s*([\s\S]*)$/) || [])[1] || p.descricao || '';
+  const texto = (online ? 'Link da reunião: ' + p.ag_link + '\n' : '') + 'Pedido: ' + p.numero + '\nBravalle Engenharia & Consultoria\nhttps://bravalle.com.br';
+  const z = (d) => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
+  const q = (o) => Object.entries(o).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+  return {
+    confirmacao: '1', online: online ? '1' : '', visita: online ? '' : '1',
+    nome: p.nome, empresa: p.empresa, numero: p.numero, assunto_reuniao: assunto.trim(), local,
+    data_reuniao: br(ini, { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/^./, (c) => c.toUpperCase()), hora_reuniao: horas, link_reuniao: online ? p.ag_link : '',
+    link_google: 'https://calendar.google.com/calendar/render?' + q({ action: 'TEMPLATE', text: tit, dates: z(ini) + '/' + z(fim), details: texto, location: online ? p.ag_link : local }),
+    link_outlook: 'https://' + (/@(outlook|hotmail|live|msn)\./i.test(p.email) ? 'outlook.live.com' : 'outlook.office.com') + '/calendar/0/action/compose?' + q({ rru: 'addevent', subject: tit, startdt: ini.toISOString(), enddt: fim.toISOString(), body: texto, location: online ? p.ag_link : local }),
+    logo_url: 'https://bravalle.com.br/assets/logo-email.png', site_url: 'https://bravalle.com.br/', email_empresa: EMAIL_BV,
+    assunto_cliente: (online ? 'Reunião confirmada: ' : 'Visita confirmada: ') + dBR(p.ag_data) + ' às ' + p.ag_hora + ' | Bravalle', to_email: p.email, reply_to: EMAIL_BV
+  };
+}
+async function enviarEmail(params) {
+  try {
+    const r = await fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...EJ, template_params: params }) });
+    return r.ok;
+  } catch (e) { return false; }
+}
+
+async function salvarAg(id, avisar) {
+  const p = pedidos.find((x) => x.id === id), online = /teams/i.test(formato(p));
+  const diz = (c, t) => { const m = $('#m-det'); if (m && sel === id) { m.className = c; m.textContent = t; } };
+  const st = avisar ? 'confirmado' : $('#d-status').value, data = $('#d-data').value || null, hora = $('#d-hora').value || null;
+  const link = online ? $('#d-link').value.trim() : '';
+  if (st === 'confirmado' && !data) return diz('erro', 'Informe a data confirmada.');
+  if (link && !/^https:\/\/\S+$/.test(link)) return diz('erro', 'O link precisa começar com https://');
+  if (avisar) {
+    if (!hora) return diz('erro', 'Informe o horário de início.');
+    if (online && !link) return diz('erro', 'Informe o link da reunião.');
+    if (new Date(`${data}T${hora}:00-03:00`) <= new Date()) return diz('erro', 'Essa data e horário já passaram.');
+  }
+  const botoes = [$('#b-avisar'), $('#b-salvar')], trava = (v) => botoes.forEach((b) => { b.disabled = v; });
+  trava(true); diz('mut', 'Salvando…');
+  const itens = (p.itens && p.itens.length ? p.itens : [{ id: 'agendamento' }]).map((x, i) => i ? x : { ...x, duracao: Number($('#d-dur').value) });
+  const novo = { status: st, ag_data: data, ag_hora: hora, ag_link: link || null, itens, observacoes: $('#d-obs').value.trim() || null };
+  const { error } = await sb.from('bv_pedidos').update(novo).eq('id', id);
+  if (error) { trava(false); return diz('erro', 'Não foi possível salvar. O cliente não foi avisado. Tente de novo.'); }
+  if (online) {
+    const fixo = $('#d-fixo').checked ? link : (linkFixo === link ? '' : linkFixo);
+    if (fixo !== linkFixo) { const r = await sb.auth.updateUser({ data: { link_reuniao: fixo } }); if (!r.error) linkFixo = fixo; }
+  }
+  if (!avisar) { await carregar(); return diz('salvo', 'Salvo. O cliente não foi avisado.'); }
+  diz('mut', 'Enviando o e-mail ao cliente…');
+  const q = { ...p, ...novo }, params = dadosEmail(q);
+  if (!await enviarEmail(params)) { await carregar(); return diz('erro', 'A reunião foi salva, mas o e-mail não saiu. Clique de novo para tentar outra vez.'); }
+  const marcado = itens.map((x, i) => i ? x : { ...x, aviso: { em: new Date().toISOString(), chave: chaveAviso(q) } });
+  await sb.from('bv_pedidos').update({ itens: marcado }).eq('id', id);
+  const copia = p.email.toLowerCase() === EMAIL_BV || await enviarEmail({ ...params, to_email: EMAIL_BV, link_outlook: params.link_outlook.replace('outlook.office.com', 'outlook.live.com'), assunto_cliente: 'Cópia: ' + params.assunto_cliente });
   await carregar();
+  diz('salvo', 'Reunião confirmada e e-mail enviado ao cliente.' + (copia ? '' : ' A sua cópia não saiu.'));
 }
-
-
 $('#det').addEventListener('click', async (e) => {
   const box = e.target.closest('.excluir'); if (!box) return;
   if (e.target.closest('[data-del]')) { box.querySelector('.del-conf').hidden = false; e.target.hidden = true; return; }
