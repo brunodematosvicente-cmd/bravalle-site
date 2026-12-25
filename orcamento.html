@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gerar orçamento | Bravalle</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--navy:#0B1A4A;--deep:#071135;--blue:#0A64F5;--sky:#6EA8FF;--tint:#E6EEFC;--bg:#F5F7FB;--card:#FBFCFE;--ink:#0B1A4A;--body:#4A5670;--muted:#7A859C;--line:#DCE3EF;--ondark:#C3D0EC;--dor:#E8743A}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#E9EDF4;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+.topo{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.topo a{color:#C9D4F0;text-decoration:none;font-weight:600}
+.topo strong{margin-right:auto;font-family:Montserrat,sans-serif}
+.btn{min-height:40px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.btn--pri{background:var(--blue);border-color:var(--blue)}
+.btn:disabled{opacity:.6}
+.msg{font-size:13px;color:#C9D4F0}
+.app{display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px;padding:20px;align-items:start}
+.form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+.form h2{font:800 16px Montserrat,sans-serif;margin:18px 0 8px}
+.form h2:first-child{margin-top:0}
+label{display:block;font-size:12px;font-weight:600;color:var(--body);margin:10px 0 4px}
+input,textarea,select{width:100%;font:14px Inter,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+textarea{resize:vertical}
+.linha2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px;background:var(--bg)}
+.item b{font-size:13px}
+.add{margin-top:10px;width:100%;min-height:40px;border:1.5px dashed var(--blue);background:#fff;color:var(--blue);border-radius:10px;font:700 14px Inter,sans-serif;cursor:pointer}
+.rem{border:0;background:none;color:#C2362B;font:600 12px Inter,sans-serif;cursor:pointer;padding:4px}
+.total{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--tint);font:800 15px Montserrat,sans-serif;display:flex;justify-content:space-between}
+.ajuda{font-size:12px;color:var(--muted);margin:4px 0 0}
+.paginas{display:flex;flex-direction:column;gap:20px;align-items:center;min-width:0}
+.pw{width:100%;max-width:1280px;overflow:hidden}
+.pg{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--body);transform-origin:top left;box-shadow:0 10px 30px rgba(11,26,74,.15)}
+.pg h1,.pg h2,.pg h3{font-family:Montserrat,sans-serif;color:var(--ink);margin:0}
+/* capa */
+.capa{background:var(--deep)}
+.capa .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.capa .veu{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,17,53,.95) 0%,rgba(7,17,53,.82) 45%,rgba(11,26,74,.3) 80%,rgba(11,26,74,.15) 100%)}
+.capa .in{position:absolute;left:84px;top:72px;right:84px}
+.capa .logo{width:300px;height:135px;object-fit:contain}
+.capa .eb{font:700 18px Montserrat,sans-serif;color:var(--sky);margin-top:34px}
+.capa h1{color:#FBFCFE;font-size:56px;line-height:1.05;margin-top:8px;max-width:820px}
+.capa .sub{font-size:20px;color:var(--ondark);margin-top:14px;max-width:700px}
+.datas{display:flex;gap:12px;margin-top:30px}
+.datas div{background:rgba(251,252,254,.1);border:1px solid rgba(195,208,236,.35);border-radius:12px;padding:10px 16px}
+.datas span{display:block;font-size:14px;color:var(--ondark)}
+.datas b{font:800 22px Montserrat,sans-serif;color:#FBFCFE}
+.datas .vence{background:var(--dor);border-color:var(--dor)}
+.datas .vence span{color:#FFF3EA}
+.faixa-c{position:absolute;right:0;top:0;width:420px;height:420px;background:linear-gradient(225deg,var(--blue) 0 30%,transparent 30%);opacity:.9}
+/* interna */
+.int{display:grid;grid-template-columns:420px 1fr}
+.pn{position:relative;background:linear-gradient(160deg,#0E2160 0%,#071135 100%);padding:70px 44px 60px 70px;display:flex;flex-direction:column;overflow:hidden;height:720px}
+.pn:before{content:"";position:absolute;right:0;top:0;width:110px;height:110px;background:linear-gradient(225deg,var(--blue) 50%,transparent 50%)}
+.pn .eb{font:700 15px Montserrat,sans-serif;color:var(--sky)}
+.pn h2{color:#FBFCFE;font-size:36px;line-height:1.12;margin-top:10px}
+.pn p{font-size:17px;line-height:1.5;color:var(--ondark);margin:16px 0 0}
+.pn .mlogo{margin-top:auto;width:150px;height:68px;object-fit:contain}
+.ct{padding:64px 70px 90px 56px;position:relative;height:720px;display:flex;flex-direction:column}
+.rod{position:absolute;left:56px;right:70px;bottom:34px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.rod img{height:18px}
+.rod span{font-size:14px;color:var(--muted)}
+.texto p{font-size:18px;line-height:1.6;color:var(--ink);margin:0 0 14px;white-space:pre-line}
+.cit{background:var(--card);border-left:5px solid var(--blue);border-radius:0 12px 12px 0;padding:20px 24px;font-size:19px;line-height:1.5;color:var(--ink);font-style:italic;white-space:pre-line}
+.ec{font:700 15px Montserrat,sans-serif;color:var(--blue);margin:22px 0 10px}
+.cards{display:flex;flex-direction:column;gap:10px}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;display:flex;gap:14px;align-items:center}
+.cd i{flex:none;width:36px;height:36px;border-radius:10px;background:var(--tint);display:grid;place-items:center;font-style:normal;color:var(--blue);font:800 15px Montserrat,sans-serif}
+.cd h3{font-size:17px}
+.cd p{margin:2px 0 0;font-size:15px;color:var(--body)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{background:var(--navy);color:#FBFCFE;font:700 14px Montserrat,sans-serif;text-align:left;padding:11px 14px}
+td{font-size:15px;color:var(--ink);padding:10px 14px;border-top:1px solid var(--line);vertical-align:top;line-height:1.35}
+td small{display:block;color:var(--muted);font-size:13px}
+.v{text-align:right;white-space:nowrap}
+tr.tot td{background:var(--tint);font:800 17px Montserrat,sans-serif}
+.nota{font-size:14px;color:var(--ink);margin-top:12px}
+.nota2{font-size:13px;color:var(--muted);margin-top:4px}
+.qrs{display:flex;gap:12px;margin-top:auto;margin-bottom:18px}
+.qrs div{background:#FBFCFE;border-radius:12px;padding:10px;width:120px;text-align:center}
+.qrs img{width:100px;height:100px}
+.qrs span{display:block;font:700 13px Montserrat,sans-serif;color:var(--ink);margin-top:4px}
+.carregando{padding:40px;text-align:center}
+@media (max-width:1000px){.app{grid-template-columns:1fr}.form{position:static;max-height:none}}
+@page{size:1280px 720px;margin:0}
+@media print{
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topo,.form{display:none!important}
+  .app{display:block;padding:0}
+  .paginas{gap:0;display:block}
+  .pw{max-width:none;width:1280px;height:720px;break-after:page;page-break-after:always}
+  .pg{transform:none!important;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header class="topo">
+  <a href="central.html">← Central</a>
+  <strong id="t-num">Gerar orçamento</strong>
+  <span class="msg" id="msg" role="status"></span>
+  <button class="btn" id="b-salvar" type="button">Salvar</button>
+  <button class="btn btn--pri" id="b-pdf" type="button">Baixar PDF</button>
+</header>
+<div class="carregando" id="carregando">Carregando pedido…</div>
+<div class="app" id="app" hidden>
+  <form class="form" id="f" novalidate>
+    <h2>Dados do orçamento</h2>
+    <label for="o-cliente">Cliente</label><input id="o-cliente">
+    <label for="o-contato">Contato</label><input id="o-contato">
+    <label for="o-assunto">Assunto</label><input id="o-assunto">
+    <div class="linha2">
+      <div><label for="o-emissao">Emitido em</label><input id="o-emissao" type="date"></div>
+      <div><label for="o-validade">Validade (dias)</label><input id="o-validade" type="number" min="1" max="90"></div>
+    </div>
+    <p class="ajuda" id="o-vence"></p>
+    <h2>Entendimento do desafio</h2>
+    <textarea id="o-entendimento" rows="5"></textarea>
+    <h2>Serviços e valores</h2>
+    <div id="o-itens"></div>
+    <button type="button" class="add" id="b-add">+ Adicionar serviço</button>
+    <div class="total"><span>Total estimado</span><span id="o-total">R$ 0,00</span></div>
+    <h2>Condições</h2>
+    <label for="o-cond">Observações do orçamento (opcional)</label>
+    <textarea id="o-cond" rows="3" placeholder="Ex.: valores para atendimento em Santos/SP."></textarea>
+    <label><input type="checkbox" id="o-enviado" style="width:auto;margin-right:6px">Marcar o pedido como "Proposta enviada" ao salvar</label>
+  </form>
+  <div class="paginas" id="paginas"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" integrity="sha384-GFr3yTh5lJznCbZfpTtXnwboFsxqtTQoeTZCRHhE0579KrRmlCzen5AA8ohaB5ug" crossorigin="anonymous"></script>
+<script>
+{
+const SB_URL = 'https://ubmdhwpizqgdelvrnuxg.supabase.co';
+const SB_KEY = 'sb_publishable_9A5usFLgNMfgiNyRqEFd2g_bZxscGM0';
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const brl = (n) => Number(n || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const num = (t) => { const x = Number(String(t || '').replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.')); return isFinite(x) && x > 0 ? x : 0; };
+const dBR = (iso) => iso ? iso.split('-').reverse().join('/') : '';
+const hojeISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const somaDias = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + Number(n || 0)); return d.toISOString().slice(0, 10); };
+const id = new URLSearchParams(location.search).get('id');
+let sb, p, O;
+
+const FRENTES = [
+  { re: /ativo|anomal|inspe|levant|cadastro|ferrovi|diagn/i, t: 'Ativos e campo', d: 'Levantamento, cadastro e direcionamento das anomalias por criticidade.' },
+  { re: /pcm|manuten|planej|program|projeto|consult/i, t: 'Planejamento e execução', d: 'Plano preventivo, programação semanal e coordenação em campo.' },
+  { re: /capex|opex|or[çc]ament|contrat|indicador|digital|gest[aã]o/i, t: 'Gestão e resultados', d: 'Custos, contratos, indicadores e reunião de resultados.' }
+];
+
+if (!window.supabase || !id) { $('#carregando').textContent = 'Abra esta página pela Central, no botão "Gerar orçamento" de um pedido.'; }
+else {
+  sb = window.supabase.createClient(SB_URL, SB_KEY);
+  sb.auth.getSession().then(async ({ data }) => {
+    if (!data.session) { location.href = 'central.html'; return; }
+    const { data: adm } = await sb.rpc('bv_is_admin'); if (!adm) { location.href = 'central.html'; return; }
+    const r = await sb.from('bv_pedidos').select('*').eq('id', id).single();
+    if (r.error || !r.data) { $('#carregando').textContent = 'Pedido não encontrado.'; return; }
+    p = r.data; iniciar();
+  });
+}
+
+function iniciar() {
+  const salvo = p.orc || {};
+  O = {
+    cliente: salvo.cliente || p.empresa, contato: salvo.contato || p.nome,
+    assunto: salvo.assunto || (p.itens || []).map((i) => i.servico).slice(0, 3).join(' · '),
+    emissao: p.orc_emitido_em || hojeISO(), validade: salvo.validade || 5,
+    entendimento: salvo.entendimento || p.descricao || '', cond: salvo.cond || '',
+    itens: (salvo.itens && salvo.itens.length && salvo.itens[0].servico) ? salvo.itens : (p.itens || []).map((i, k) => Object.assign({ servico: i.servico, forma: i.modalidade === 'contrato' ? 'Mensal' : 'Projeto', meses: i.meses || '', entrega: '', prazo: '', valor: '' }, (salvo.itens || [])[k] || {}))
+  };
+  $('#t-num').textContent = 'Orçamento ' + p.numero;
+  $('#o-cliente').value = O.cliente; $('#o-contato').value = O.contato; $('#o-assunto').value = O.assunto;
+  $('#o-emissao').value = O.emissao; $('#o-validade').value = O.validade; $('#o-entendimento').value = O.entendimento; $('#o-cond').value = O.cond;
+  desenharItens();
+  $('#carregando').hidden = true; $('#app').hidden = false;
+  $('#f').addEventListener('input', ler); $('#f').addEventListener('change', ler);
+  $('#o-itens').addEventListener('click', (e) => { const b = e.target.closest('[data-rem]'); if (!b) return; ler(); if (O.itens.length <= 1) { $('#msg').textContent = 'O orçamento precisa ter pelo menos um serviço.'; return; } O.itens.splice(+b.dataset.rem, 1); desenharItens(); ler(); });
+  $('#b-add').addEventListener('click', () => { ler(); O.itens.push({ servico: '', forma: 'Projeto', meses: '', entrega: '', prazo: '', valor: '' }); desenharItens(); ler(); const ult = document.querySelector('.item:last-child [data-f=servico]'); if (ult) ult.focus(); });
+  ler(); ajustar(); addEventListener('resize', ajustar);
+}
+function desenharItens() {
+  $('#o-itens').innerHTML = O.itens.map((it, k) => `<div class="item" data-k="${k}"><div style="display:flex;justify-content:space-between;align-items:center"><b>Serviço ${k + 1}</b><button type="button" class="rem" data-rem="${k}">Remover</button></div>
+    <label>Serviço</label><input data-f="servico" value="${esc(it.servico)}" placeholder="Ex.: Gestão de anomalias">
+    <label>Entrega (o que o cliente recebe)</label><input data-f="entrega" value="${esc(it.entrega)}" placeholder="Ex.: inventário codificado e mapa de criticidade">
+    <div class="linha2"><div><label>Forma</label><select data-f="forma"><option${it.forma === 'Projeto' ? ' selected' : ''}>Projeto</option><option${it.forma === 'Mensal' ? ' selected' : ''}>Mensal</option></select></div>
+    <div><label>Prazo estimado</label><input data-f="prazo" value="${esc(it.prazo)}" placeholder="Ex.: 4 semanas"></div></div>
+    <div class="linha2"><div><label>Valor (R$)</label><input data-f="valor" inputmode="decimal" value="${esc(it.valor)}" placeholder="Ex.: 12.500,00"></div>
+    <div><label>Meses (se mensal)</label><input data-f="meses" inputmode="numeric" value="${esc(it.meses)}" placeholder="Ex.: 6"></div></div></div>`).join('');
+}
+
+function ler() {
+  O.cliente = $('#o-cliente').value.trim(); O.contato = $('#o-contato').value.trim(); O.assunto = $('#o-assunto').value.trim();
+  O.emissao = $('#o-emissao').value || hojeISO(); O.validade = Math.max(1, Math.min(90, parseInt($('#o-validade').value, 10) || 5));
+  O.entendimento = $('#o-entendimento').value.trim(); O.cond = $('#o-cond').value.trim();
+  document.querySelectorAll('.item').forEach((el) => { const it = O.itens[+el.dataset.k]; el.querySelectorAll('[data-f]').forEach((c) => { it[c.dataset.f] = c.value.trim(); }); });
+  O.vence = somaDias(O.emissao, O.validade);
+  $('#o-vence').textContent = 'Vence em ' + dBR(O.vence) + '.';
+  $('#o-total').textContent = brl(total());
+  render();
+}
+const valorItem = (it) => num(it.valor) * (it.forma === 'Mensal' ? Math.max(1, parseInt(it.meses, 10) || 1) : 1);
+const total = () => O.itens.reduce((a, it) => a + valorItem(it), 0);
+
+function pag(eb, h2, intro, corpo, n, extraPn = '') {
+  return `<div class="pw"><div class="pg int"><div class="pn"><span class="eb">${eb}</span><h2>${h2}</h2><p>${intro}</p>${extraPn}<img class="mlogo" src="assets/logo-3d.png" alt="Bravalle"></div>
+  <div class="ct">${corpo}<div class="rod"><img src="assets/logo-horizontal.svg" alt="Bravalle Engenharia &amp; Consultoria"><span>Orçamento ${esc(p.numero)} · ${n}</span></div></div></div></div>`;
+}
+function render() {
+  const fr = FRENTES.filter((f) => O.itens.some((it) => f.re.test(it.servico || '')));
+  const frentes = (fr.length ? fr : FRENTES).map((f, k) => `<div class="cd"><i>${k + 1}</i><div><h3>${f.t}</h3><p>${f.d}</p></div></div>`).join('');
+  const linhas = O.itens.filter((it) => it.servico).map((it) => {
+    const mensal = it.forma === 'Mensal', v = num(it.valor);
+    const val = v ? (mensal ? brl(v) + '/mês' + (it.meses ? ` × ${esc(it.meses)}` : '') : brl(v)) : 'R$ —';
+    return `<tr><td><b>${esc(it.servico)}</b>${it.entrega ? `<small>${esc(it.entrega)}</small>` : ''}</td><td>${esc(it.forma)}${it.prazo ? `<small>${esc(it.prazo)}</small>` : ''}</td><td class="v">${val}</td></tr>`;
+  }).join('');
+  const html = [];
+  html.push(`<div class="pw"><div class="pg capa"><img class="foto" src="assets/hero-ferrovia.jpg" alt=""><div class="veu"></div><div class="faixa-c"></div>
+    <div class="in"><img class="logo" src="assets/logo-3d.png" alt="Bravalle Engenharia &amp; Consultoria">
+    <p class="eb">Orçamento · ${esc(p.numero)}</p><h1>${esc(O.cliente)}</h1><p class="sub">${esc(O.assunto)}</p>
+    <div class="datas"><div><span>Emitido em</span><b>${dBR(O.emissao)}</b></div><div class="vence"><span>Válido até</span><b>${dBR(O.vence)}</b></div><div><span>Validade</span><b>${O.validade} ${O.validade === 1 ? 'dia' : 'dias'}</b></div></div></div></div></div>`);
+  html.push(pag('Apresentação', 'Obrigado pela confiança', 'Este orçamento resume o que entendemos e o investimento estimado.',
+    `<div class="texto"><p>Prezado(a) ${esc(O.contato)},</p><p>Agradecemos a oportunidade de conhecer a operação da ${esc(O.cliente.replace(/\.$/, ''))}. Preparamos este orçamento com os serviços indicados para o desafio que você nos apresentou.</p><p>Nas próximas páginas estão o nosso entendimento, os serviços com seus valores e as condições. Com a sua aprovação, detalhamos tudo na proposta e no contrato.</p><p>Atenciosamente,<br><b>Equipe Bravalle Engenharia &amp; Consultoria</b></p></div>`, 2));
+  html.push(pag('Entendimento', 'O seu desafio', 'O que ouvimos na solicitação e na conversa.',
+    `<div class="cit">“${esc(O.entendimento || 'Descreva aqui o desafio do cliente.')}”</div><p class="ec">Como vamos resolver</p><div class="cards">${frentes}</div>`, 3));
+  html.push(pag('Orçamento', 'Serviços e valores', 'Valores por serviço e o total estimado.',
+    `<table><tr><th>Serviço</th><th>Forma e prazo</th><th class="v">Valor</th></tr>${linhas}<tr class="tot"><td>Total estimado</td><td></td><td class="v">${brl(total())}</td></tr></table>
+    <p class="nota"><b>Orçamento válido até ${dBR(O.vence)}.</b> Após essa data, valores e prazos podem ser revistos.</p>
+    <p class="nota2">Forma de contratação (como empresa ou como PJ) e pagamento são definidos na proposta, após a aprovação.</p>`, 4));
+  html.push(pag('Condições', 'Condições do orçamento', 'O que vale para este orçamento.',
+    `<div class="cards"><div class="cd"><i>1</i><div><h3>Validade</h3><p>${O.validade} ${O.validade === 1 ? 'dia' : 'dias'}: emitido em ${dBR(O.emissao)}, válido até ${dBR(O.vence)}.</p></div></div>
+    <div class="cd"><i>2</i><div><h3>Base do orçamento</h3><p>Informações da solicitação e da conversa. Pode mudar após a visita técnica.</p></div></div>
+    <div class="cd"><i>3</i><div><h3>Não incluso</h3><p>Execução de obras, compra de materiais e licenças de softwares.</p></div></div>
+    <div class="cd"><i>4</i><div><h3>Deslocamento</h3><p>Visitas fora da Baixada Santista: viagem e hospedagem à parte.</p></div></div>
+    ${O.cond ? `<div class="cd"><i>5</i><div><h3>Observações</h3><p>${esc(O.cond)}</p></div></div>` : ''}</div>`, 5));
+  html.push(pag('Próximos passos', 'Vamos começar?', 'Do orçamento ao início do trabalho.',
+    `<div class="cards"><div class="cd"><i>1</i><div><h3>Aprovação do orçamento</h3><p>Responda o e-mail aprovando ou pedindo ajustes.</p></div></div>
+    <div class="cd"><i>2</i><div><h3>Reunião de alinhamento</h3><p>Online (Teams) ou visita técnica para detalhar o escopo.</p></div></div>
+    <div class="cd"><i>3</i><div><h3>Proposta e contrato</h3><p>Enviamos a proposta detalhada, com cronograma e condições.</p></div></div>
+    <div class="cd"><i>4</i><div><h3>Início</h3><p>Começamos na data combinada.</p></div></div></div>`, 6,
+    `<div class="qrs"><div><img src="assets/qr-site.png" alt="QR code do site"><span>Site</span></div><div><img src="assets/qr-email.png" alt="QR code do e-mail"><span>E-mail</span></div></div>`));
+  $('#paginas').innerHTML = html.join('');
+  ajustar();
+}
+function ajustar() {
+  document.querySelectorAll('.pw').forEach((w) => { const s = Math.min(1, w.clientWidth / 1280); const g = w.firstElementChild; g.style.transform = `scale(${s})`; w.style.height = (720 * s) + 'px'; });
+}
+async function salvar(marcar) {
+  ler(); const m = $('#msg'); m.textContent = 'Salvando…';
+  const upd = { orc: { cliente: O.cliente, contato: O.contato, assunto: O.assunto, validade: O.validade, entendimento: O.entendimento, cond: O.cond, itens: O.itens },
+    orc_emitido_em: O.emissao, orc_valido_ate: O.vence, valor_proposta: total() || null };
+  if (marcar || $('#o-enviado').checked) upd.status = 'proposta_enviada';
+  const { error } = await sb.from('bv_pedidos').update(upd).eq('id', p.id);
+  m.textContent = error ? 'Não foi possível salvar.' : 'Salvo.';
+  return !error;
+}
+$('#b-salvar').addEventListener('click', () => salvar(false));
+$('#b-pdf').addEventListener('click', async () => {
+  await salvar(false);
+  const t = document.title; document.title = 'Orcamento ' + p.numero + ' - ' + (O.cliente || '').replace(/[^\w\sÀ-ú-]/g, '');
+  document.querySelectorAll('.pw').forEach((w) => { w.firstElementChild.style.transform = 'none'; w.style.height = ''; });
+  setTimeout(() => { print(); document.title = t; ajustar(); }, 300);
+});
+}
+</script>
+</body>
+</html>

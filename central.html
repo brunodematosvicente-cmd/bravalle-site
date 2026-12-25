@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central de Gestão | Bravalle</title>
+<meta name="claude:search" content="Central de Gestão interna da Bravalle Engenharia: resumo do dia, pedidos de orçamento e agendamentos, e marketing (calendário de posts, prospecção e roteiro de 90 dias).">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1A4A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: sóbrio, operacional. IDEA: quadro de controle do PCM. PICTURE: a fila de pedidos.
+   COLOUR: navy #0B1A4A + azul #0A64F5, fundo claro. TYPE: Montserrat. LAYOUT: barra, indicadores, lista + detalhe. */
+:root{color-scheme:light dark;--bg:light-dark(#F3F6FA,#070E26);--card:light-dark(#fff,#0D1838);--ink:light-dark(#0B1A4A,#E8EEFA);--mut:light-dark(#5A6785,#9AA8C7);--line:light-dark(#D9E0EA,#1E2C55);--ac:#0A64F5;--navy:#0B1A4A;--ok:#0E8F5B;--warn:#B76E00;--bad:#C2362B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
+.btn--pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
+label{display:block;font-weight:600;font-size:13px;margin:0 0 6px}
+.erro{color:var(--bad);font-size:14px;min-height:1.2em;margin:8px 0 0}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+.excluir{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.del{background:none;border:0;color:var(--bad);font:600 13px Montserrat,sans-serif;cursor:pointer;padding:6px 0}
+.del--sim{background:var(--bad);color:#fff;border-radius:8px;padding:6px 12px;margin-left:6px}
+.del--nao{color:var(--mut)}
+.abas{display:flex;gap:8px;margin:0 0 18px;border-bottom:1px solid var(--line);overflow-x:auto}
+.aba{white-space:nowrap}
+.aba{background:none;border:0;border-bottom:3px solid transparent;padding:12px 16px;font-weight:700;font-size:15px;color:var(--mut);cursor:pointer;font-family:inherit}
+.aba span{display:inline-block;min-width:24px;padding:2px 8px;margin-left:6px;border-radius:99px;background:var(--line);color:var(--ink);font-size:12px}
+.aba[aria-selected=true]{color:var(--ink);border-bottom-color:#0A64F5}
+.aba[aria-selected=true] span{background:#0A64F5;color:#fff}
+.st--confirmado{background:#DDF5E9;color:#0B6E46}.st--realizado{background:#E6EEFC;color:#0B1A4A}.st--cancelado{background:#F3E2E0;color:#9B2B22}
+.ag-quando{background:#E6EEFC;border-radius:12px;padding:14px 16px;margin:10px 0 0;display:grid;gap:4px}
+.ag-quando b{font-size:16px}
+
+.secoes{background:#0E2160;display:flex;gap:4px;padding:0 max(4vw,16px);overflow-x:auto}
+.sec{background:none;border:0;border-bottom:3px solid transparent;color:#AFC0E6;font:700 15px Montserrat,sans-serif;padding:14px 16px;cursor:pointer;white-space:nowrap}
+.sec span{display:inline-block;min-width:22px;padding:1px 8px;margin-left:6px;border-radius:99px;background:rgba(255,255,255,.14);font-size:12px}
+.sec[aria-selected=true]{color:#fff;border-bottom-color:#6EA8FF}
+.sec[aria-selected=true] span{background:#0A64F5}
+.sec:focus-visible{outline:2px solid #6EA8FF;outline-offset:-2px}
+.resumo{background:var(--card);border-bottom:1px solid var(--line)}
+.resumo__in{max-width:1240px;margin:0 auto;padding:14px max(4vw,16px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rs{display:block;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--ink);font:inherit}
+.rs span{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.rs b{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.rs--alerta{border-color:#0A64F5;box-shadow:inset 3px 0 0 #0A64F5}
+@media(max-width:700px){.resumo__in{grid-template-columns:1fr 1fr}}
+.port{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.port__img{width:100%;border-radius:10px;display:block;aspect-ratio:1200/630;object-fit:cover}
+.port h2{font-size:24px;margin:0 0 6px}
+@media(max-width:800px){.port{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<style>
+.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,var(--navy) 0 55%,#0A2A7A 55% 100%)}
+.login__box{width:min(400px,100%);background:var(--card);border-radius:14px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.login__box img{height:56px;display:block;margin:0 0 20px}
+.login__box h1{font-size:22px;margin:0 0 4px}
+.login__box form{display:grid;gap:14px;margin-top:20px}
+</style>
+<section class="login" id="v-login" hidden>
+  <div class="login__box">
+    <img src="assets/logo-horizontal.svg" alt="Bravalle Engenharia &amp; Consultoria">
+    <h1>Central de Gestão</h1>
+    <p class="mut">Acesso restrito à Bravalle.</p>
+    <form id="f-login" novalidate>
+      <div><label for="l-email">E-mail</label><input id="l-email" type="email" autocomplete="username" required></div>
+      <div><label for="l-senha">Senha</label><input id="l-senha" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn--pri" type="submit" id="b-entrar">Entrar</button>
+      <p class="erro" id="e-login" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+.topo{background:var(--navy);color:#fff;padding:12px max(4vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.topo img{height:34px}
+.topo strong{font-size:15px;margin-right:auto}
+.topo .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35);min-height:38px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi span{display:block;font-size:13px;color:var(--mut)}
+.kpi b{font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.barra{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.barra input{flex:1 1 240px;width:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:13px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<div id="v-painel" hidden>
+  <header class="topo">
+    <img src="assets/logo-vertical-negativo.svg" alt="Bravalle">
+    <strong>Central de Gestão</strong>
+    <span class="mut" id="u-email" style="color:#C9D4F0;font-size:13px"></span>
+    <button class="btn" id="b-atualizar" type="button">Atualizar</button>
+    <button class="btn" id="b-sair" type="button">Sair</button>
+  </header>
+  <nav class="secoes" role="tablist" aria-label="Áreas da Central">
+    <button type="button" role="tab" class="sec" data-sec="ped" aria-selected="true">Pedidos <span id="n-ped">0</span></button>
+    <button type="button" role="tab" class="sec" data-sec="mkt" aria-selected="false">Marketing</button>
+    <button type="button" role="tab" class="sec" data-sec="port" aria-selected="false">Portfólio</button>
+  </nav>
+  <section class="resumo" aria-label="Resumo do dia"><div class="resumo__in" id="resumo"></div></section>
+  <main class="wrap" id="v-ped">
+    <div class="abas" role="tablist" aria-label="Tipo de pedido"><button type="button" role="tab" class="aba" data-aba="orc" aria-selected="true">Orçamentos <span id="n-orc">0</span></button><button type="button" role="tab" class="aba" data-aba="ag" aria-selected="false">Agendamentos <span id="n-ag">0</span></button></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="barra">
+      <input id="busca" type="search" placeholder="Buscar por empresa, nome, e-mail ou número" aria-label="Buscar pedidos">
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por status"></div>
+    </div>
+    <p class="erro" id="e-lista" role="alert"></p>
+
+<style>
+.grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+@media(max-width:900px){.grade{grid-template-columns:1fr}}
+.lista{display:grid;gap:8px}
+.ped{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer}
+.ped[aria-current=true]{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.ped__num{font-weight:700;font-size:13px;color:var(--ac);white-space:nowrap}
+.ped__emp{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ped__data{font-size:13px;color:var(--mut);white-space:nowrap}
+.ped__sub{grid-column:1/-1;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.st--novo{background:#E3EDFF;color:#0A4FC4}.st--em_analise{background:#FFF1D6;color:#8A5200}.st--proposta_enviada{background:#EDE6FF;color:#5531B5}.st--fechado{background:#DDF5E9;color:#0B6E46}.st--perdido{background:#F3E2E0;color:#9B2B22}
+.vazio{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:32px;text-align:center;color:var(--mut)}
+.det{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;position:sticky;top:16px}
+@media(max-width:900px){.det{position:static}}
+.det h2{font-size:22px;line-height:1.15;margin:4px 0 2px}
+.det h3{font-size:13px;color:var(--mut);margin:20px 0 8px;font-weight:700}
+.dados{display:grid;grid-template-columns:8em 1fr;gap:6px 12px;margin:0;font-size:14px}
+.dados dt{color:var(--mut)}.dados dd{margin:0;overflow-wrap:anywhere}
+.itens{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.itens li{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.itens li span{color:var(--mut);white-space:nowrap}
+.desc{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:12px;font-size:14px;margin:0}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.acoes a{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form2 .full{grid-column:1/-1}
+@media(max-width:520px){.form2{grid-template-columns:1fr}.dados{grid-template-columns:1fr}.dados dt{margin-top:6px}}
+.salvo{color:var(--ok);font-weight:600;font-size:14px}
+</style>
+    <div class="grade">
+      <div class="lista" id="lista"></div>
+      <aside class="det" id="det"><p class="mut">Selecione um pedido para ver os detalhes.</p></aside>
+    </div>
+  </main>
+<style>
+#v-mkt .m-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 20px}
+#v-mkt .m-kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+#v-mkt .m-kpi span{display:block;font-size:13px;color:var(--mut)}
+#v-mkt .m-kpi b{display:block;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+#v-mkt .m-kpi small{color:var(--mut);font-size:12px}
+#v-mkt .m-bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+#v-mkt .m-bar i{display:block;height:100%;background:var(--ac);border-radius:3px}
+#v-mkt .m-sem{margin-bottom:18px}
+#v-mkt .m-sem h3{font-size:14px;color:var(--mut);margin:0 0 8px}
+#v-mkt .m-post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:80px 1fr 150px;gap:14px;align-items:start;margin-bottom:8px}
+#v-mkt .m-post.pub{box-shadow:inset 4px 0 0 var(--ok)}
+#v-mkt .m-data{font-weight:700}
+#v-mkt .m-data small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+#v-mkt .m-tema{font-weight:700}
+#v-mkt .m-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+#v-mkt .m-pill{font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:#E6EEFC;color:#0B1A4A}
+#v-mkt .m-pill.dor{background:#FDEFE6;color:#9A4512}#v-mkt .m-pill.dica{background:#E3F4EC;color:#0E6B47}#v-mkt .m-pill.serv{background:#EDE9FB;color:#4B3AA8}
+#v-mkt .m-cta{font-size:12px;color:var(--mut)}
+#v-mkt .m-metr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+#v-mkt .m-metr label{font-size:11px;color:var(--mut);font-weight:500;margin:0 0 2px}
+#v-mkt .m-metr input,#v-mkt .m-link input,#v-mkt .m-lead input,#v-mkt .m-post select,#v-mkt .m-lead select{padding:7px 9px;font-size:16px}
+#v-mkt .m-link{margin-top:8px;display:flex;gap:8px;align-items:center}
+#v-mkt .m-link a{font-size:13px;color:var(--ac);font-weight:700}
+#v-mkt .m-funil{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:16px}
+#v-mkt .m-fe{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+#v-mkt .m-fe b{display:block;font-size:22px}
+#v-mkt .m-fe span{font-size:11px;color:var(--mut);font-weight:600}
+#v-mkt .m-novo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:8px;margin-bottom:14px}
+#v-mkt .m-lead{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;display:grid;grid-template-columns:1.3fr 1fr 1.2fr auto;gap:10px;align-items:center}
+#v-mkt .m-lead .nome{font-weight:700}
+#v-mkt .m-lead .sub{font-size:13px;color:var(--mut)}
+#v-mkt .m-lead .px{display:grid;gap:6px}
+#v-mkt .m-lead.atras{box-shadow:inset 4px 0 0 var(--warn)}
+#v-mkt .m-fase{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+#v-mkt .m-fase h3{font-size:17px;margin:0}
+#v-mkt .m-fase p{margin:2px 0 10px;color:var(--mut);font-size:13px}
+#v-mkt .m-item{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+#v-mkt .m-item input{margin-top:3px;width:20px;height:20px;accent-color:var(--ac);flex:none}
+#v-mkt .m-item label{font-weight:500;font-size:14px;margin:0}
+#v-mkt .m-item.feito label{color:var(--mut);text-decoration:line-through}
+@media(max-width:600px){#v-mkt .m-metr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){#v-mkt .m-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#v-mkt .m-post{grid-template-columns:1fr}#v-mkt .m-funil{grid-template-columns:repeat(4,minmax(0,1fr))}#v-mkt .m-novo{grid-template-columns:1fr 1fr}#v-mkt .m-lead{grid-template-columns:1fr}}
+</style>
+  <main class="wrap" id="v-mkt" hidden>
+    <div class="m-kpis" id="m-kpis" aria-label="Metas do mês"></div>
+    <p class="erro" id="m-erro" role="alert"></p>
+    <div class="abas" id="m-abas" role="tablist" aria-label="Marketing">
+      <button type="button" role="tab" class="aba" data-m="cal" aria-selected="true">Calendário</button>
+      <button type="button" role="tab" class="aba" data-m="pro" aria-selected="false">Prospecção</button>
+      <button type="button" role="tab" class="aba" data-m="rot" aria-selected="false">Roteiro 90 dias</button>
+    </div>
+    <section id="m-cal" role="tabpanel"><div class="vazio">Carregando…</div></section>
+    <section id="m-pro" role="tabpanel" hidden>
+      <div class="m-funil" id="m-funil"></div>
+      <form class="m-novo" id="f-lead" autocomplete="off" novalidate>
+        <input name="nome" placeholder="Nome" aria-label="Nome" maxlength="80">
+        <input name="empresa" placeholder="Empresa" aria-label="Empresa" maxlength="80">
+        <input name="cargo" placeholder="Cargo" aria-label="Cargo" maxlength="80">
+        <select name="setor" aria-label="Setor"><option>Porto/Terminal</option><option>Ferrovia</option><option>Indústria</option><option>Construção/Obras</option><option>Empreiteira</option><option>Outro</option></select>
+        <button class="btn btn--pri" type="submit">Adicionar</button>
+      </form>
+      <div id="m-leads"></div>
+    </section>
+    <section id="m-rot" role="tabpanel" hidden></section>
+  </main>
+
+  <main class="wrap" id="v-port" hidden>
+    <div class="port">
+      <img src="assets/og-bravalle.jpg" alt="" class="port__img">
+      <div class="port__txt">
+        <h2>Portfólio Bravalle</h2>
+        <p class="mut">Apresentação da empresa com as frentes de serviço, formas de contratação e contato, pronta para enviar a clientes.</p>
+        <div class="acoes"><a class="btn btn--pri" style="color:#fff" href="docs/Portfolio-Bravalle.pdf?v=20261217" download>Baixar PDF</a><a class="btn" href="docs/Portfolio-Bravalle.pptx?v=20261217" download>Baixar PowerPoint</a><a class="btn" href="docs/Portfolio-Bravalle.pdf?v=20261217" target="_blank" rel="noopener">Ver na tela</a></div>
+        <div class="acoes"><button class="btn" type="button" id="b-copiar">Copiar link do site</button><span id="m-copiar" class="salvo" role="status"></span></div>
+        <p class="mut" style="font-size:13px;margin:14px 0 0">15 páginas. O PDF é o ideal para mandar pelo WhatsApp ou e-mail; o PowerPoint serve para apresentar numa reunião.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" integrity="sha384-GFr3yTh5lJznCbZfpTtXnwboFsxqtTQoeTZCRHhE0579KrRmlCzen5AA8ohaB5ug" crossorigin="anonymous"></script>
+<script>
+{
+const SB_URL = 'https://ubmdhwpizqgdelvrnuxg.supabase.co';
+const SB_KEY = 'sb_publishable_9A5usFLgNMfgiNyRqEFd2g_bZxscGM0';
+const ST_ORC = { novo: 'Novo', em_analise: 'Em análise', proposta_enviada: 'Proposta enviada', fechado: 'Fechado', perdido: 'Perdido' };
+const ST_AG = { novo: 'Solicitado', confirmado: 'Confirmado', realizado: 'Realizado', cancelado: 'Cancelado' };
+let aba = 'orc';
+const isAg = (p) => p.setor === 'Agendamento' || (p.itens || []).some((i) => i.id === 'agendamento');
+const doTipo = () => pedidos.filter((p) => (aba === 'ag') === isAg(p));
+const STm = (p) => (p && isAg(p) ? ST_AG : ST_ORC);
+const formato = (p) => ((p.itens || [])[0] || {}).modalidade_rotulo || '';
+const dBR = (d) => d ? d.split('-').reverse().join('/') : '';
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const brl = (n) => n == null ? '' : Number(n).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const dt = (s) => new Date(s).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+let sb = null, pedidos = [], filtro = 'todos', sel = null;
+let ST = ST_ORC;
+
+if (!window.supabase) {
+  document.body.innerHTML = '<p style="padding:24px">Não foi possível carregar o painel. Verifique a conexão e recarregue a página.</p>';
+} else {
+  sb = window.supabase.createClient(SB_URL, SB_KEY);
+  sb.auth.getSession().then(({ data }) => data.session ? entrar(data.session) : mostrar('login'));
+}
+
+function mostrar(v) { $('#v-login').hidden = v !== 'login'; $('#v-painel').hidden = v !== 'painel'; }
+
+$('#f-login').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = $('#l-email').value.trim(), password = $('#l-senha').value;
+  $('#e-login').textContent = '';
+  if (!email || !password) { $('#e-login').textContent = 'Informe e-mail e senha.'; return; }
+  const b = $('#b-entrar'); b.disabled = true; b.textContent = 'Entrando…';
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  b.disabled = false; b.textContent = 'Entrar';
+  if (error) { $('#e-login').textContent = 'E-mail ou senha incorretos.'; return; }
+  entrar(data.session);
+});
+
+async function entrar(session) {
+  const { data: adm } = await sb.rpc('bv_is_admin');
+  if (!adm) { await sb.auth.signOut(); mostrar('login'); $('#e-login').textContent = 'Este usuário não tem acesso à Central da Bravalle.'; return; }
+  $('#u-email').textContent = session.user.email;
+  mostrar('painel');
+  carregar(); mktCarregar();
+}
+
+$('#b-sair').addEventListener('click', async () => { await sb.auth.signOut(); pedidos = []; mkt = { posts: [], leads: [], roteiro: [] }; sel = null; mostrar('login'); });
+$('#b-atualizar').addEventListener('click', () => { carregar(); mktCarregar(); });
+$('#busca').addEventListener('input', () => renderLista());
+document.querySelector('#v-ped .abas').addEventListener('click', (e) => { const b = e.target.closest('[data-aba]'); if (!b || b.dataset.aba === aba) return; aba = b.dataset.aba; ST = aba === 'ag' ? ST_AG : ST_ORC; filtro = 'todos'; limparDet();
+  document.querySelectorAll('#v-ped .aba').forEach((x) => x.setAttribute('aria-selected', x.dataset.aba === aba)); $('#busca').placeholder = aba === 'ag' ? 'Buscar agendamento por empresa, nome, e-mail ou número' : 'Buscar por empresa, nome, e-mail ou número'; renderKpis(); renderChips(); renderLista(); });
+
+async function carregar() {
+  $('#e-lista').textContent = '';
+  const { data, error } = await sb.from('bv_pedidos').select('*').order('criado_em', { ascending: false }).limit(500);
+  if (error) { $('#e-lista').textContent = 'Não foi possível carregar os pedidos. Tente atualizar.'; return; }
+  pedidos = data || [];
+  $('#n-orc').textContent = pedidos.filter((p) => !isAg(p)).length; $('#n-ag').textContent = pedidos.filter((p) => isAg(p) && p.status === 'novo').length;
+  $('#n-ped').textContent = pedidos.filter((p) => p.status === 'novo').length;
+  renderResumo();
+  renderKpis(); renderChips(); renderLista();
+  if (sel) { const p = pedidos.find((x) => x.id === sel); p ? renderDet(p) : limparDet(); }
+}
+
+function renderKpis() {
+  if (aba === 'ag') {
+    const L = doTipo(), c = (s) => L.filter((p) => p.status === s).length;
+    const hoje = new Date().toISOString().slice(0, 10);
+    const prox = L.filter((p) => p.status === 'confirmado' && p.ag_data && p.ag_data >= hoje).sort((a, b) => (a.ag_data + (a.ag_hora || '')).localeCompare(b.ag_data + (b.ag_hora || '')))[0];
+    const k = [['A confirmar', c('novo')], ['Confirmados', c('confirmado')], ['Realizados', c('realizado')], ['Cancelados', c('cancelado')], ['Próxima reunião', prox ? dBR(prox.ag_data) + (prox.ag_hora ? ' ' + prox.ag_hora : '') : '–']];
+    $('#kpis').innerHTML = k.map(([t, v]) => `<div class="kpi"><span>${esc(t)}</span><b${String(v).length > 6 ? ' style="font-size:20px"' : ''}>${esc(v)}</b></div>`).join(''); return;
+  }
+  const pedidos = doTipo();
+  const c = (s) => pedidos.filter((p) => p.status === s).length;
+  const fech = c('fechado'), decididos = fech + c('perdido');
+  const total = pedidos.filter((p) => p.status === 'fechado').reduce((a, p) => a + Number(p.valor_proposta || 0), 0);
+  const k = [['Novos', c('novo')], ['Em análise', c('em_analise')], ['Propostas enviadas', c('proposta_enviada')], ['Fechados', fech],
+    ['Conversão', decididos ? Math.round(fech / decididos * 100) + '%' : '–'], ['Valor fechado', total ? brl(total) : '–']];
+  $('#kpis').innerHTML = k.map(([t, v]) => `<div class="kpi"><span>${esc(t)}</span><b>${esc(v)}</b></div>`).join('');
+}
+
+function renderChips() {
+  const L = doTipo(); const op = [['todos', 'Todos', L.length], ...Object.entries(ST).map(([k, v]) => [k, v, L.filter((p) => p.status === k).length])];
+  $('#chips').innerHTML = op.map(([k, v, n]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${filtro === k}">${esc(v)} (${n})</button>`).join('');
+}
+$('#chips').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (!b) return; filtro = b.dataset.f; renderChips(); renderLista(); });
+
+function renderLista() {
+  const q = $('#busca').value.trim().toLowerCase();
+  const lista = doTipo().filter((p) => (filtro === 'todos' || p.status === filtro) &&
+    (!q || [p.numero, p.empresa, p.nome, p.email].some((v) => String(v || '').toLowerCase().includes(q))));
+  if (!doTipo().length) { $('#lista').innerHTML = aba === 'ag' ? '<div class="vazio">Nenhuma solicitação de agendamento ainda. Quando um cliente pedir uma reunião pelo site, ela aparece aqui.</div>' : '<div class="vazio">Nenhum pedido ainda. Quando um cliente enviar o orçamento pelo site, ele aparece aqui.</div>'; return; }
+  if (!lista.length) { $('#lista').innerHTML = '<div class="vazio">Nenhum pedido com esse filtro.</div>'; return; }
+  $('#lista').innerHTML = lista.map((p) => `<button type="button" class="ped" data-id="${esc(p.id)}" aria-current="${p.id === sel}">
+    <span class="ped__num">${esc(p.numero)}</span><span class="ped__emp">${esc(p.empresa)}</span><span class="st st--${esc(p.status)}">${esc(STm(p)[p.status] || p.status)}</span>
+    <span class="ped__sub">${esc(p.nome)} · ${isAg(p) ? esc(formato(p)) + ' · ' + esc(p.status === 'confirmado' && p.ag_data ? 'Confirmado: ' + dBR(p.ag_data) + (p.ag_hora ? ' ' + p.ag_hora : '') : (p.prazo || '')) : esc((p.itens || []).map((i) => i.servico).join(', '))}</span>
+    <span class="ped__data" style="grid-column:1/-1">${esc(dt(p.criado_em))}</span></button>`).join('');
+}
+$('#lista').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; sel = b.dataset.id; renderLista(); renderDet(pedidos.find((p) => p.id === sel)); if (innerWidth < 900) $('#det').scrollIntoView({ behavior: 'smooth' }); });
+
+function limparDet() { sel = null; $('#det').innerHTML = '<p class="mut">Selecione um pedido para ver os detalhes.</p>'; }
+
+function renderDet(p) {
+  if (isAg(p)) return renderDetAg(p);
+  const wa = (p.whatsapp || '').replace(/\D/g, '');
+  const waLink = wa ? 'https://wa.me/' + (wa.length <= 11 ? '55' + wa : wa) + '?text=' + encodeURIComponent(`Olá, ${p.nome}! Aqui é a equipe da Bravalle Engenharia. Recebi seu pedido ${p.numero}.`) : '';
+  const mail = 'mailto:' + encodeURIComponent(p.email) + '?subject=' + encodeURIComponent(`Proposta Bravalle – pedido ${p.numero}`);
+  const itens = (p.itens || []).map((i) => `<li><b>${esc(i.servico)}</b><span>${esc(i.modalidade_rotulo || i.modalidade)}${i.meses ? ' · ' + esc(i.meses) + ' meses' : ''}</span></li>`).join('');
+  $('#det').innerHTML = `
+    <span class="ped__num">${esc(p.numero)}</span> <span class="st st--${esc(p.status)}">${esc(ST[p.status])}</span>
+    <h2>${esc(p.empresa)}</h2><p class="mut" style="margin:0">Recebido em ${esc(dt(p.criado_em))}</p>
+    <h3>Serviços pedidos</h3><ul class="itens">${itens}</ul>
+    <h3>Contato</h3>
+    <dl class="dados"><dt>Nome</dt><dd>${esc(p.nome)}</dd><dt>E-mail</dt><dd>${esc(p.email)}</dd><dt>Setor</dt><dd>${esc(p.setor)}</dd>
+      <dt>WhatsApp</dt><dd>${esc(p.whatsapp || 'Não informado')}</dd><dt>Cidade/UF</dt><dd>${esc(p.cidade_uf || 'Não informado')}</dd><dt>Prazo</dt><dd>${esc(p.prazo || 'Não informado')}</dd></dl>
+    <div class="acoes"><a class="btn btn--pri" href="orcamento.html?id=${encodeURIComponent(p.id)}" style="color:#fff">${p.orc ? 'Abrir orçamento' : 'Gerar orçamento'}</a><a class="btn" href="${esc(mail)}">Responder por e-mail</a>${waLink ? `<a class="btn" href="${esc(waLink)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</div>
+    ${p.orc_valido_ate ? `<p class="mut" style="margin:8px 0 0">Orçamento emitido em ${esc(dBR(p.orc_emitido_em))}, válido até <b>${esc(dBR(p.orc_valido_ate))}</b>${p.orc_valido_ate < new Date().toISOString().slice(0,10) ? ' (vencido)' : ''}.</p>` : ''}
+    <h3>Necessidade descrita</h3><p class="desc">${esc(p.descricao)}</p>
+    <h3>Andamento</h3>
+    <form class="form2" id="f-det" novalidate>
+      <div><label for="d-status">Status</label><select id="d-status">${Object.entries(ST).map(([k, v]) => `<option value="${k}"${k === p.status ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></div>
+      <div><label for="d-valor">Valor da proposta (R$)</label><input id="d-valor" inputmode="decimal" placeholder="Ex.: 12.500,00" value="${p.valor_proposta != null ? esc(Number(p.valor_proposta).toLocaleString('pt-BR', { minimumFractionDigits: 2 })) : ''}"></div>
+      <div class="full"><label for="d-obs">Observações internas</label><textarea id="d-obs" rows="4" placeholder="Visita marcada, escopo combinado, próximos passos…">${esc(p.observacoes || '')}</textarea></div>
+      <div class="full acoes" style="margin:0;align-items:center"><button class="btn btn--pri" type="submit" id="b-salvar">Salvar</button><span id="m-det" role="status"></span></div>
+    </form><div class="excluir"><button type="button" class="del" data-del>Excluir pedido</button><span class="del-conf" hidden>Excluir ${esc(p.numero)} de vez? Não dá para desfazer. <button type="button" class="del del--sim" data-del-sim="${esc(p.id)}">Sim, excluir</button> <button type="button" class="del del--nao" data-del-nao>Cancelar</button></span><span class="erro" data-del-erro></span></div>`;
+  $('#f-det').addEventListener('submit', (e) => { e.preventDefault(); salvar(p.id); });
+}
+
+function renderDetAg(p) {
+  const wa = (p.whatsapp || '').replace(/\D/g, '');
+  const online = /teams/i.test(formato(p));
+  const quando = p.ag_data ? dBR(p.ag_data) + (p.ag_hora ? ' às ' + p.ag_hora : '') : '';
+  const msg = `Olá, ${p.nome}! Aqui é a equipe da Bravalle Engenharia. Recebemos sua solicitação de agendamento ${p.numero}.` + (quando ? ` Confirmamos a reunião para ${quando}${online ? ' pelo Teams' : ''}.` + (online && p.ag_link ? ` Link: ${p.ag_link}` : '') : '');
+  const waLink = wa ? 'https://wa.me/' + (wa.length <= 11 ? '55' + wa : wa) + '?text=' + encodeURIComponent(msg) : '';
+  const mail = 'mailto:' + encodeURIComponent(p.email) + '?subject=' + encodeURIComponent(`Agendamento Bravalle – ${p.numero}`) + '&body=' + encodeURIComponent(msg);
+  const pref = (p.prazo || '').replace(/^Data preferida:\s*/, '');
+  $('#det').innerHTML = `
+    <span class="ped__num">${esc(p.numero)}</span> <span class="st st--${esc(p.status)}">${esc(ST_AG[p.status] || p.status)}</span>
+    <h2>${esc(p.empresa)}</h2><p class="mut" style="margin:0">Solicitado em ${esc(dt(p.criado_em))}</p>
+    <div class="ag-quando"><span class="mut">${esc(formato(p))}${!online && p.cidade_uf ? ' · ' + esc(p.cidade_uf) : ''}</span><b>Preferência do cliente: ${esc(pref || 'Não informada')}</b>${quando ? `<span>Confirmado: <b>${esc(quando)}</b></span>` : ''}</div>
+    <h3>Contato</h3>
+    <dl class="dados"><dt>Nome</dt><dd>${esc(p.nome)}</dd><dt>E-mail</dt><dd>${esc(p.email)}</dd><dt>WhatsApp</dt><dd>${esc(p.whatsapp || 'Não informado')}</dd><dt>Formato</dt><dd>${esc(formato(p))}</dd>${!online ? `<dt>Local</dt><dd>${esc(p.cidade_uf || 'Não informado')}</dd>` : ''}</dl>
+    <div class="acoes"><a class="btn btn--pri" href="${esc(mail)}" style="color:#fff">Responder por e-mail</a>${waLink ? `<a class="btn" href="${esc(waLink)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</div>
+    <h3>Assunto</h3><p class="desc">${esc(p.descricao)}</p>
+    <h3>Confirmação</h3>
+    <form class="form2" id="f-det" novalidate>
+      <div><label for="d-status">Status</label><select id="d-status">${Object.entries(ST_AG).map(([k, v]) => `<option value="${k}"${k === p.status ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></div>
+      <div><label for="d-data">Data confirmada</label><input id="d-data" type="date" value="${esc(p.ag_data || '')}"></div>
+      <div><label for="d-hora">Horário</label><input id="d-hora" type="time" value="${esc(p.ag_hora || '')}"></div>
+      ${online ? `<div><label for="d-link">Link do Teams</label><input id="d-link" type="url" placeholder="https://teams.microsoft.com/..." value="${esc(p.ag_link || '')}"></div>` : '<div></div>'}
+      <div class="full"><label for="d-obs">Observações internas</label><textarea id="d-obs" rows="3" placeholder="Quem vai participar, pauta, próximos passos…">${esc(p.observacoes || '')}</textarea></div>
+      <div class="full acoes" style="margin:0;align-items:center"><button class="btn btn--pri" type="submit" id="b-salvar">Salvar</button><span id="m-det" role="status"></span></div>
+    </form><div class="excluir"><button type="button" class="del" data-del>Excluir pedido</button><span class="del-conf" hidden>Excluir ${esc(p.numero)} de vez? Não dá para desfazer. <button type="button" class="del del--sim" data-del-sim="${esc(p.id)}">Sim, excluir</button> <button type="button" class="del del--nao" data-del-nao>Cancelar</button></span><span class="erro" data-del-erro></span></div>`;
+  $('#f-det').addEventListener('submit', (e) => { e.preventDefault(); salvarAg(p.id); });
+}
+
+async function salvarAg(id) {
+  const m = $('#m-det'), b = $('#b-salvar'), st = $('#d-status').value, data = $('#d-data').value || null;
+  if (st === 'confirmado' && !data) { m.className = 'erro'; m.textContent = 'Informe a data confirmada.'; return; }
+  const link = $('#d-link') ? $('#d-link').value.trim() : null;
+  if (link && !/^https:\/\//.test(link)) { m.className = 'erro'; m.textContent = 'O link precisa começar com https://'; return; }
+  b.disabled = true; m.className = 'mut'; m.textContent = 'Salvando…';
+  const { error } = await sb.from('bv_pedidos').update({ status: st, ag_data: data, ag_hora: $('#d-hora').value || null, ag_link: link || null, observacoes: $('#d-obs').value.trim() || null }).eq('id', id);
+  b.disabled = false;
+  if (error) { m.className = 'erro'; m.textContent = 'Não foi possível salvar. Tente de novo.'; return; }
+  m.className = 'salvo'; m.textContent = 'Salvo.';
+  await carregar();
+}
+
+
+$('#det').addEventListener('click', async (e) => {
+  const box = e.target.closest('.excluir'); if (!box) return;
+  if (e.target.closest('[data-del]')) { box.querySelector('.del-conf').hidden = false; e.target.hidden = true; return; }
+  if (e.target.closest('[data-del-nao]')) { box.querySelector('.del-conf').hidden = true; box.querySelector('[data-del]').hidden = false; return; }
+  const b = e.target.closest('[data-del-sim]'); if (!b) return;
+  b.disabled = true; b.textContent = 'Excluindo…';
+  const { error } = await sb.from('bv_pedidos').delete().eq('id', b.dataset.delSim);
+  if (error) { box.querySelector('[data-del-erro]').textContent = ' Não foi possível excluir. Tente de novo.'; b.disabled = false; b.textContent = 'Sim, excluir'; return; }
+  limparDet(); await carregar();
+});
+
+// ===== Resumo do dia =====
+let mkt = { posts: [], leads: [], roteiro: [] };
+const hojeISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const maisDias = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+function renderResumo() {
+  const hoje = hojeISO(), sem = maisDias(7);
+  const novosOrc = pedidos.filter((p) => !isAg(p) && p.status === 'novo').length;
+  const aConf = pedidos.filter((p) => isAg(p) && p.status === 'novo').length;
+  const prox = pedidos.filter((p) => isAg(p) && p.status === 'confirmado' && p.ag_data && p.ag_data >= hoje).sort((a, b) => (a.ag_data + (a.ag_hora || '')).localeCompare(b.ag_data + (b.ag_hora || '')))[0];
+  const postsSem = mkt.posts.filter((p) => p.status !== 'Publicado' && p.data && p.data >= hoje && p.data <= sem).length;
+  const atras = mkt.leads.filter((l) => l.proxData && l.proxData <= hoje && !['Fechado', 'Sem interesse'].includes(l.etapa)).length;
+  const it = [
+    ['ped', 'orc', 'Orçamentos novos', String(novosOrc), novosOrc > 0],
+    ['ped', 'ag', 'Reuniões a confirmar', String(aConf), aConf > 0],
+    ['ped', 'ag', 'Próxima reunião', prox ? dBR(prox.ag_data) + (prox.ag_hora ? ' ' + prox.ag_hora : '') + ' · ' + prox.empresa : 'Nenhuma marcada', false],
+    ['mkt', atras ? 'pro' : 'cal', atras ? 'Contatos para retomar hoje' : 'Posts nos próximos 7 dias', String(atras || postsSem), atras > 0]
+  ];
+  $('#resumo').innerHTML = it.map(([s, sub, t, v, a]) => `<button type="button" class="rs${a ? ' rs--alerta' : ''}" data-ir="${s}" data-sub="${sub}"><span>${esc(t)}</span><b>${esc(v)}</b></button>`).join('');
+}
+$('#resumo').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-ir]'); if (!b) return;
+  irSecao(b.dataset.ir);
+  if (b.dataset.ir === 'ped') { const t = document.querySelector(`#v-ped .aba[data-aba="${b.dataset.sub}"]`); if (t && t.getAttribute('aria-selected') !== 'true') t.click(); }
+  else { const t = document.querySelector(`#m-abas [data-m="${b.dataset.sub}"]`); if (t) t.click(); }
+});
+function irSecao(k) {
+  document.querySelectorAll('.sec').forEach((x) => x.setAttribute('aria-selected', x.dataset.sec === k));
+  $('#v-ped').hidden = k !== 'ped'; $('#v-mkt').hidden = k !== 'mkt'; $('#v-port').hidden = k !== 'port';
+  try { localStorage.setItem('bv-sec', k); } catch (e) {}
+}
+document.querySelector('.secoes').addEventListener('click', (e) => { const b = e.target.closest('[data-sec]'); if (b) irSecao(b.dataset.sec); });
+try { const k = localStorage.getItem('bv-sec'); if (k === 'mkt' || k === 'port') irSecao(k); } catch (e) {}
+
+$('#b-copiar').addEventListener('click', async () => { try { await navigator.clipboard.writeText('https://bravalle.com.br'); $('#m-copiar').textContent = 'Link copiado.'; } catch (e) { $('#m-copiar').textContent = 'bravalle.com.br'; } });
+// ===== Marketing =====
+const ETAPAS = ['Convite enviado', 'Conectado', 'Mensagem enviada', 'Pediu portfólio', 'Reunião marcada', 'Orçamento enviado', 'Fechado', 'Sem interesse'];
+const STATUS_POST = ['Ideia', 'Em produção', 'Pronto', 'Publicado'];
+const METAS = { posts: 12, pedidos: 10, conexoes: 300, reunioes: 4, orcamentos: 2 };
+const n0 = (v) => Number(v) || 0;
+const dm = (iso) => iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) : '';
+const dsem = (iso) => iso ? ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][new Date(iso + 'T12:00:00').getDay()] : '';
+const mErro = (t) => { $('#m-erro').textContent = t || ''; };
+
+async function mktCarregar() {
+  const { data, error } = await sb.from('bv_mkt').select('colecao,id,dados').limit(2000);
+  if (error) { mErro('Não foi possível carregar o marketing. Tente atualizar.'); return; }
+  mErro('');
+  mkt = { posts: [], leads: [], roteiro: [] };
+  (data || []).forEach((r) => { if (mkt[r.colecao]) mkt[r.colecao].push(Object.assign({}, r.dados, { id: r.id })); });
+  mktRender();
+}
+function mktRender() { renderMKpis(); renderCal(); renderPro(); renderRot(); renderResumo(); }
+
+async function mSalvar(col, item, patch) {
+  Object.assign(item, patch);
+  const { id, ...dados } = item;
+  const { error } = await sb.from('bv_mkt').update({ dados, atualizado_em: new Date().toISOString() }).eq('colecao', col).eq('id', id);
+  if (error) { mErro('Não foi possível salvar. Tente de novo.'); return false; }
+  mErro(''); return true;
+}
+
+function renderMKpis() {
+  const P = mkt.posts, L = mkt.leads;
+  const pub = P.filter((p) => p.status === 'Publicado');
+  const pedidosPort = P.reduce((a, p) => a + n0(p.pedidos), 0);
+  const imp = pub.reduce((a, p) => a + n0(p.impressoes), 0);
+  const conex = L.filter((l) => l.etapa !== 'Convite enviado').length;
+  const reun = L.filter((l) => ['Reunião marcada', 'Orçamento enviado', 'Fechado'].includes(l.etapa)).length;
+  const orc = L.filter((l) => ['Orçamento enviado', 'Fechado'].includes(l.etapa)).length;
+  const k = [['Posts publicados', pub.length, METAS.posts], ['Pedidos de portfólio', pedidosPort, METAS.pedidos], ['Conexões do público', conex, METAS.conexoes], ['Reuniões', reun, METAS.reunioes], ['Orçamentos', orc, METAS.orcamentos]];
+  $('#m-kpis').innerHTML = k.map(([t, v, m], i) => { const pct = Math.min(100, Math.round(v / m * 100));
+    return `<div class="m-kpi"><span>${esc(t)}</span><b>${v}</b><small>meta ${m} · ${pct}%${i === 0 && imp ? ' · ' + imp.toLocaleString('pt-BR') + ' impressões' : ''}</small><div class="m-bar" role="progressbar" aria-label="${esc(t)}" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div></div>`; }).join('');
+}
+
+function renderCal() {
+  const box = $('#m-cal');
+  if (!mkt.posts.length) { box.innerHTML = '<div class="vazio">Nenhum post no calendário ainda.</div>'; return; }
+  const sem = {}; mkt.posts.forEach((p) => { (sem[p.semana] = sem[p.semana] || []).push(p); });
+  const tc = { 'Dor → solução': 'dor', 'Dica técnica': 'dica', 'Serviço': 'serv' };
+  box.innerHTML = Object.keys(sem).sort((a, b) => a - b).map((s) => `<div class="m-sem"><h3>Semana ${esc(s)}</h3>${sem[s].sort((a, b) => (a.data || '').localeCompare(b.data || '')).map((p) => `
+    <article class="m-post${p.status === 'Publicado' ? ' pub' : ''}" data-post="${esc(p.id)}">
+      <div class="m-data">${esc(dm(p.data))}<small>${esc(dsem(p.data))}</small></div>
+      <div><div class="m-tema">${esc(p.tema)}</div>
+        <div class="m-meta"><span class="m-pill ${tc[p.tipo] || ''}">${esc(p.tipo || '')}</span><span class="m-pill">${esc(p.formato || '')}</span>${p.cta ? `<span class="m-cta">CTA: ${esc(p.cta)}</span>` : ''}</div>
+        <div class="m-metr">${[['impressoes', 'Impressões'], ['reacoes', 'Reações'], ['comentarios', 'Comentários'], ['pedidos', 'Pedidos']].map(([f, l]) => `<div><label for="m-${esc(p.id)}-${f}">${l}</label><input id="m-${esc(p.id)}-${f}" type="number" min="0" inputmode="numeric" data-f="${f}" value="${p[f] ?? ''}"></div>`).join('')}</div>
+        <div class="m-link"><input type="url" data-f="link" placeholder="Link do post" aria-label="Link do post ${esc(p.tema)}" value="${esc(p.link || '')}">${/^https:\/\//.test(p.link || '') ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">Abrir</a>` : ''}</div>
+      </div>
+      <select data-f="status" aria-label="Status de ${esc(p.tema)}">${STATUS_POST.map((o) => `<option${o === p.status ? ' selected' : ''}>${o}</option>`).join('')}</select>
+    </article>`).join('')}</div>`).join('');
+}
+$('#m-cal').addEventListener('change', async (e) => {
+  const a = e.target.closest('[data-post]'), f = e.target.dataset.f; if (!a || !f) return;
+  const p = mkt.posts.find((x) => x.id === a.dataset.post); if (!p) return;
+  let v = e.target.value;
+  if (f === 'link') { v = v.trim(); if (v && !/^https:\/\//.test(v)) { mErro('O link precisa começar com https://'); return; } }
+  else if (f !== 'status') v = v === '' ? null : n0(v);
+  if (await mSalvar('posts', p, { [f]: v })) { renderMKpis(); renderResumo(); if (f === 'status' || f === 'link') renderCal(); }
+});
+
+function renderPro() {
+  const L = mkt.leads, hoje = hojeISO();
+  $('#m-funil').innerHTML = ETAPAS.slice(0, 7).map((e) => `<div class="m-fe"><b>${L.filter((l) => l.etapa === e).length}</b><span>${esc(e)}</span></div>`).join('');
+  const box = $('#m-leads');
+  if (!L.length) { box.innerHTML = '<div class="vazio">Adicione aqui cada pessoa que você convidar no LinkedIn.</div>'; return; }
+  box.innerHTML = [...L].sort((a, b) => (a.proxData || '9').localeCompare(b.proxData || '9')).map((l) => `
+    <div class="m-lead${l.proxData && l.proxData <= hoje && !['Fechado', 'Sem interesse'].includes(l.etapa) ? ' atras' : ''}" data-lead="${esc(l.id)}">
+      <div><div class="nome">${esc(l.nome)}</div><div class="sub">${esc([l.cargo, l.empresa, l.setor].filter(Boolean).join(' · '))}</div></div>
+      <select data-f="etapa" aria-label="Etapa de ${esc(l.nome)}">${ETAPAS.map((o) => `<option${o === l.etapa ? ' selected' : ''}>${o}</option>`).join('')}</select>
+      <div class="px"><input data-f="prox" placeholder="Próximo passo" maxlength="120" aria-label="Próximo passo com ${esc(l.nome)}" value="${esc(l.prox || '')}"><input type="date" data-f="proxData" aria-label="Data do próximo passo com ${esc(l.nome)}" value="${esc(l.proxData || '')}"></div>
+      <button type="button" class="del" data-rm>Remover</button>
+    </div>`).join('');
+}
+$('#m-leads').addEventListener('change', async (e) => {
+  const a = e.target.closest('[data-lead]'), f = e.target.dataset.f; if (!a || !f) return;
+  const l = mkt.leads.find((x) => x.id === a.dataset.lead); if (!l) return;
+  if (await mSalvar('leads', l, { [f]: e.target.value.trim() })) { renderMKpis(); renderResumo(); if (f !== 'prox') renderPro(); }
+});
+$('#m-leads').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-rm]'); if (!b) return;
+  if (!b.dataset.c) { b.dataset.c = '1'; b.textContent = 'Confirmar remoção'; return; }
+  const id = b.closest('[data-lead]').dataset.lead;
+  const { error } = await sb.from('bv_mkt').delete().eq('colecao', 'leads').eq('id', id);
+  if (error) { mErro('Não foi possível remover. Tente de novo.'); return; }
+  mkt.leads = mkt.leads.filter((x) => x.id !== id); mktRender();
+});
+$('#f-lead').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target), nome = String(fd.get('nome') || '').trim();
+  if (!nome) { mErro('Informe o nome do contato.'); return; }
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const dados = { nome, empresa: String(fd.get('empresa') || '').trim(), cargo: String(fd.get('cargo') || '').trim(), setor: fd.get('setor'), etapa: 'Convite enviado', prox: 'Aguardar aceite', proxData: '', criado: new Date().toISOString() };
+  const { error } = await sb.from('bv_mkt').insert({ colecao: 'leads', id, dados });
+  if (error) { mErro('Não foi possível adicionar. Tente de novo.'); return; }
+  mErro(''); e.target.reset(); mkt.leads.push(Object.assign({ id }, dados)); mktRender();
+});
+
+function renderRot() {
+  const box = $('#m-rot');
+  if (!mkt.roteiro.length) { box.innerHTML = '<div class="vazio">Roteiro ainda vazio.</div>'; return; }
+  const fases = {}; mkt.roteiro.forEach((r) => { (fases[r.fase] = fases[r.fase] || []).push(r); });
+  box.innerHTML = Object.keys(fases).sort().map((f) => { const it = fases[f].sort((a, b) => a.ordem - b.ordem), feitos = it.filter((i) => i.feito).length;
+    return `<div class="m-fase"><h3>${esc(it[0].faseTitulo || f)}</h3><p>${esc(it[0].periodo || '')} · ${feitos} de ${it.length} feitos</p>${it.map((i) => `<div class="m-item${i.feito ? ' feito' : ''}"><input type="checkbox" id="r-${esc(i.id)}" data-rot="${esc(i.id)}"${i.feito ? ' checked' : ''}><label for="r-${esc(i.id)}">${esc(i.texto)}</label></div>`).join('')}</div>`; }).join('');
+}
+$('#m-rot').addEventListener('change', async (e) => {
+  const id = e.target.dataset.rot; if (!id) return;
+  const r = mkt.roteiro.find((x) => x.id === id); if (!r) return;
+  if (await mSalvar('roteiro', r, { feito: e.target.checked })) renderRot(); else e.target.checked = !e.target.checked;
+});
+$('#m-abas').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-m]'); if (!b) return;
+  document.querySelectorAll('#m-abas .aba').forEach((x) => x.setAttribute('aria-selected', x === b));
+  ['cal', 'pro', 'rot'].forEach((k) => { $('#m-' + k).hidden = k !== b.dataset.m; });
+});
+
+async function salvar(id) {
+  const m = $('#m-det'), b = $('#b-salvar'), raw = $('#d-valor').value.trim();
+  let valor = null;
+  if (raw) { valor = Number(raw.replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.')); if (!isFinite(valor) || valor < 0) { m.className = 'erro'; m.textContent = 'Valor inválido.'; return; } }
+  b.disabled = true; m.className = 'mut'; m.textContent = 'Salvando…';
+  const { error } = await sb.from('bv_pedidos').update({ status: $('#d-status').value, valor_proposta: valor, observacoes: $('#d-obs').value.trim() || null }).eq('id', id);
+  b.disabled = false;
+  if (error) { m.className = 'erro'; m.textContent = 'Não foi possível salvar. Tente de novo.'; return; }
+  m.className = 'salvo'; m.textContent = 'Salvo.';
+  await carregar();
+}
+}
+</script>
+</body>
+</html>

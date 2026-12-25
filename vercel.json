@@ -1,8 +1,12 @@
 {
   "redirects": [
-    { "source": "/capacitacao.html", "destination": "/guias", "permanent": false }
+    { "source": "/capacitacao.html", "destination": "/guias", "permanent": false },
+    { "source": "/painel.html", "destination": "/central", "permanent": false },
+    { "source": "/painel", "destination": "/central", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/guias", "destination": "/capacitacao.html" }
+    { "source": "/guias", "destination": "/capacitacao.html" },
+    { "source": "/central", "destination": "/central.html" },
+    { "source": "/portfolio", "destination": "/portfolio.html" }
   ]
 }
