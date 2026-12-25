@@ -706,7 +706,7 @@ var CONFIG = {
       .catch(function () { falha(navigator.onLine ? K.erros.envio_falhou : K.erros.sem_conexao); });
     function falha(msg) {
       btn.innerHTML = lbl; btn.classList.remove('is-busy'); btn.removeAttribute('aria-busy');
-      erro.innerHTML = esc(msg) + ' <a class="link" href="' + esc(waLink(textoPedido(btn._num || '', dh))) + '" target="_blank" rel="noopener">' + esc(K.confirmacao.botao_whatsapp) + '</a>';
+      erro.innerHTML = esc(msg) + (waDigits ? ' <a class="link" href="' + esc(waLink(textoPedido(btn._num || '', dh))) + '" target="_blank" rel="noopener">' + esc(K.confirmacao.botao_whatsapp) + '</a>' : ' <a class="link" href="mailto:' + esc(C.EMAIL) + '">' + esc(C.EMAIL) + '</a>');
       btn.childNodes[0].textContent = K.botoes.tentar_novamente;
     }
   }
@@ -719,7 +719,7 @@ var CONFIG = {
       $('[data-ok-titulo]', pn).textContent = Cf.titulo;
       $('[data-ok-texto]', pn).innerHTML = esc(fill(Cf.texto, { NUMERO: '\u0000', EMAIL_CLIENTE: o.email })).replace('\u0000', '<span class="ok__num">' + esc(o.numero) + '</span>') + ' ' + esc(Cf.copia);
       $('[data-ok-resumo]', pn).textContent = o.texto;
-      $('[data-ok-acoes]', pn).innerHTML = '<a class="btn btn--primary" href="' + esc(waLink()) + '" target="_blank" rel="noopener">' + esc(Cf.botao_whatsapp) + '</a><button type="button" class="btn btn--line" data-fechar>' + esc(Cf.botao_fechar) + '</button>';
+      $('[data-ok-acoes]', pn).innerHTML = (waDigits ? '<a class="btn btn--primary" href="' + esc(waLink()) + '" target="_blank" rel="noopener">' + esc(Cf.botao_whatsapp) + '</a>' : '') + '<button type="button" class="btn btn--line" data-fechar>' + esc(Cf.botao_fechar) + '</button>';
     } else {
       // envio por e-mail ainda não configurado: não afirmamos que o pedido foi recebido
       $('[data-ok-titulo]', pn).textContent = 'Pedido pronto para envio';
