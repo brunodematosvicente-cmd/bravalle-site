@@ -405,14 +405,14 @@ function renderDetAg(p) {
         <label class="fixo"><input id="d-fixo" type="checkbox"${linkFixo && (!p.ag_link || p.ag_link === linkFixo) ? ' checked' : ''}> Usar este link em todas as reuniões</label></div>` : ''}
       <div class="full"><label for="d-obs">Observações internas</label><textarea id="d-obs" rows="3" placeholder="Quem vai participar, pauta, próximos passos…">${esc(p.observacoes || '')}</textarea></div>
       <div class="full"><div class="acoes" style="margin:0;align-items:center"><button class="btn btn--pri" type="button" id="b-avisar">${aviso ? 'Enviar de novo ao cliente' : 'Confirmar e avisar o cliente'}</button><button class="btn" type="submit" id="b-salvar">Salvar sem avisar</button></div>
-        <p class="dica">O e-mail vai para ${esc(p.email)}, com cópia para ${esc(EMAIL_BV)}.</p><span id="m-det" role="status"></span></div>
+        <p class="dica">O e-mail vai para ${esc(p.email)}, com cópia para ${esc(EMAIL_COPIA)}.</p><span id="m-det" role="status"></span></div>
     </form><div class="excluir"><button type="button" class="del" data-del>Excluir pedido</button><span class="del-conf" hidden>Excluir ${esc(p.numero)} de vez? Não dá para desfazer. <button type="button" class="del del--sim" data-del-sim="${esc(p.id)}">Sim, excluir</button> <button type="button" class="del del--nao" data-del-nao>Cancelar</button></span><span class="erro" data-del-erro></span></div>`;
   $('#f-det').addEventListener('submit', (e) => { e.preventDefault(); salvarAg(p.id, false); });
   $('#b-avisar').addEventListener('click', () => salvarAg(p.id, true));
 }
 
 // ===== Confirmação da reunião =====
-const EMAIL_BV = 'bravalleec@outlook.com';
+const EMAIL_BV = 'contato@bravalle.com.br', EMAIL_COPIA = 'bravalleec@outlook.com';
 const EJ = { service_id: 'service_1lpydkj', template_id: 'template_zixrl78', user_id: 'bpGJw0cwAChY8_2Cj' };
 const DUR = [['30', '30 minutos'], ['45', '45 minutos'], ['60', '1 hora'], ['90', '1 hora e 30'], ['120', '2 horas'], ['240', '4 horas']];
 const chaveAviso = (p) => [p.ag_data, p.ag_hora, p.ag_link || '', String((((p.itens || [])[0]) || {}).duracao || '')].join('|');
@@ -473,7 +473,7 @@ async function salvarAg(id, avisar) {
   if (!await enviarEmail(params)) { await carregar(); return diz('erro', 'A reunião foi salva, mas o e-mail não saiu. Clique de novo para tentar outra vez.'); }
   const marcado = itens.map((x, i) => i ? x : { ...x, aviso: { em: new Date().toISOString(), chave: chaveAviso(q) } });
   await sb.from('bv_pedidos').update({ itens: marcado }).eq('id', id);
-  const copia = p.email.toLowerCase() === EMAIL_BV || await enviarEmail({ ...params, to_email: EMAIL_BV, link_outlook: params.link_outlook.replace('outlook.office.com', 'outlook.live.com'), assunto_cliente: 'Cópia: ' + params.assunto_cliente });
+  const copia = p.email.toLowerCase() === EMAIL_COPIA || await enviarEmail({ ...params, to_email: EMAIL_COPIA, link_outlook: params.link_outlook.replace('outlook.office.com', 'outlook.live.com'), assunto_cliente: 'Cópia: ' + params.assunto_cliente });
   await carregar();
   diz('salvo', 'Reunião confirmada e e-mail enviado ao cliente.' + (copia ? '' : ' A sua cópia não saiu.'));
 }
