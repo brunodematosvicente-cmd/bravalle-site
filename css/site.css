@@ -675,3 +675,6 @@ body::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--hero
 @media (max-width:960px){.topo:not(.is-solid) .menu a{color:var(--navy)}}
 input[type=date]{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid #C5CFDC;background:#fff;font:inherit;color:inherit}
 @media (max-width:380px){.topo__logo svg{width:130px;height:auto}}
+/* contato do rodapé: e-mail em uma linha só */
+.rodape__contatos a{white-space:nowrap;font-size:.875rem}
+@media(max-width:640px){.rodape__contato{grid-column:1/-1}.rodape__contatos a{font-size:.9375rem}}
