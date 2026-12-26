@@ -444,7 +444,7 @@ body::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--hero
 .vit .svc{grid-area:1/1;display:grid;grid-template-columns:1fr;gap:0;padding:0;background:none;border:0;box-shadow:none;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .45s var(--ease),transform .6s var(--ease),visibility 0s .45s}
 .vit .svc.is-active{opacity:1;visibility:visible;transform:none;transition-delay:.08s,.08s,0s}
 .vit .svc__num{font-size:var(--fs-s);color:var(--ac);letter-spacing:.2em;margin-bottom:12px}
-.vit .svc__num::after{content:" / 10";color:rgba(255,255,255,.45)}
+.vit .svc__num::after{content:" / 11";color:rgba(255,255,255,.45)}
 .vit .svc__nome{font-size:clamp(2rem,3.6vw,3.25rem);line-height:1.05;color:#fff;margin-bottom:16px;letter-spacing:-.01em}
 .vit .svc__resumo{color:rgba(255,255,255,.8);font-size:1.0625rem;max-width:44ch}
 .vit .label{color:rgba(255,255,255,.55);margin-top:24px}
@@ -503,7 +503,7 @@ body::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--hero
 .vit .btn--add{margin-top:22px}
 .vit .btn--add .ico--check{display:none}
 .vit__nav{margin-top:24px}
-@media (max-width:960px){.vit__artes{height:auto;max-height:none;aspect-ratio:1}.vit__word{justify-items:center}.vit__word span{transform:none}}
+@media (max-width:960px){.vit__artes{height:auto;max-height:none;aspect-ratio:1;margin-bottom:32px}.vit__word{justify-items:center}.vit__word span{transform:none}}
 .vit .svc{align-content:center}.vit__topo{row-gap:12px}
 .vit__word span{-webkit-text-stroke-color:rgba(255,255,255,.07)}@media (max-width:960px){.vit__th{min-width:52px;flex:1 0 52px}}
 
