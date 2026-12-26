@@ -17,9 +17,9 @@ var CONFIG = {
   },
   CONTATO: {
     CREA: '',              // ex.: '5060000000'
-    EMAIL: 'bravalleec@outlook.com',             // ex.: 'contato@bravalle.com.br'
+    EMAIL: 'contato@bravalle.com.br',             // ex.: 'contato@bravalle.com.br'
     WHATSAPP: '',          // só dígitos com DDI, ex.: '5513900000000'
-    LINKEDIN: ''           // ex.: 'https://www.linkedin.com/in/...'
+    LINKEDIN: 'https://www.linkedin.com/company/bravalle'           // ex.: 'https://www.linkedin.com/in/...'
   }
 };
 
