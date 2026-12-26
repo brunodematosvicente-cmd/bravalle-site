@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1240 1000" width="1240" height="1000" font-family="Montserrat,Segoe UI,Arial,sans-serif">
+<defs>
+<pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#3D8BFF" stroke-opacity=".13"/></pattern>
+<radialGradient id="b" cx=".5" cy=".45" r=".8"><stop offset="0" stop-color="#123078"/><stop offset="1" stop-color="#081236"/></radialGradient>
+</defs>
+<rect width="1240" height="1000" fill="url(#b)"/><rect width="1240" height="1000" fill="url(#g)"/>
+<!-- cotas -->
+<g stroke="#8DBBFF" stroke-width="2" fill="none">
+<path d="M270 170H970M270 158v24M670 158v24M970 158v24"/>
+<path d="M205 230V790M193 230h24M193 550h24M193 790h24"/>
+</g>
+<g fill="#C9D1DC" font-size="24" font-weight="600" text-anchor="middle">
+<text x="470" y="156">5,00 m</text><text x="820" y="156">3,75 m</text>
+<text transform="translate(190 390) rotate(-90)">4,00 m</text><text transform="translate(190 670) rotate(-90)">3,00 m</text>
+</g>
+<!-- paredes -->
+<g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="square">
+<path d="M270 230H350M530 230H740M880 230H970V320M970 440V790H880M740 790H270V680M270 580V230"/>
+<path d="M670 230V400M670 490V550M270 550H400M490 550H580M660 550H970M560 550V790"/>
+</g>
+<!-- janelas -->
+<g stroke="#3D8BFF" stroke-width="4"><path d="M350 224H530M350 236H530M740 224H880M740 236H880M964 320V440M976 320V440M740 784H880M740 796H880"/></g>
+<!-- portas -->
+<g stroke="#8DBBFF" stroke-width="3" fill="none">
+<path d="M270 680H370A100 100 0 0 0 270 580"/>
+<path d="M670 490H760A90 90 0 0 0 670 400"/>
+<path d="M400 550V460A90 90 0 0 1 490 550"/>
+<path d="M580 550V630A80 80 0 0 0 660 550"/>
+
+</g>
+<!-- moveis e louças -->
+<g stroke="#8A96A8" stroke-width="2.5" fill="none">
+<rect x="300" y="262" width="90" height="190" rx="10"/><path d="M318 262V452"/>
+<rect x="840" y="270" width="104" height="150" rx="8"/><path d="M840 312H944"/>
+<path d="M300 760H530V715H300Z"/><circle cx="345" cy="737" r="11"/><circle cx="380" cy="737" r="11"/><rect x="440" y="722" width="60" height="31" rx="5"/>
+<rect x="880" y="590" width="60" height="42" rx="6"/><ellipse cx="920" cy="690" rx="26" ry="19"/><rect x="600" y="690" width="110" height="74" rx="6"/>
+</g>
+<!-- rede hidráulica -->
+<g stroke="#0A64F5" stroke-width="6" fill="none" stroke-linejoin="round" stroke-dasharray="16 9"><path d="M1030 850V690H920M1030 690V611H910M1030 850H655V764M655 850H470V738"/></g>
+<g fill="#3D8BFF" stroke="#081236" stroke-width="3"><circle cx="910" cy="611" r="9"/><circle cx="920" cy="690" r="9"/><circle cx="655" cy="727" r="9"/><circle cx="470" cy="738" r="9"/><circle cx="1030" cy="850" r="11"/></g>
+<g fill="#fff" font-size="26" font-weight="700" text-anchor="middle"><text x="505" y="370">Sala</text><text x="748" y="370">Quarto</text><text x="440" y="645">Cozinha</text><text x="790" y="715">Banheiro</text></g>
+<text x="620" y="908" fill="#C9D1DC" font-size="22" font-weight="600" text-anchor="middle">Desenho ilustrativo: planta e rede hidráulica</text>
+</svg>
