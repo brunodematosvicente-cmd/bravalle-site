@@ -779,9 +779,9 @@ var CONFIG = {
   var slides = [].slice.call(sec.querySelectorAll('.svc')), artes = [].slice.call(sec.querySelectorAll('.vit__arte')),
       ths = [].slice.call(sec.querySelectorAll('.vit__th')), word = sec.querySelector('.vit__word'), wspan = word.querySelector('span'),
       num = sec.querySelector('[data-vit-n]'), palco = sec.querySelector('.vit__palco'), box = sec.querySelector('.vit__artes');
-  var WORDS = ['FERROVIA','ATIVOS','PCM','PLANO','CAPEX','PROJETO','INSPEÇÃO','ORÇAMENTO','DADOS','CONSULTORIA'];
+  var WORDS = ['FERROVIA','ATIVOS','PCM','PLANO','CAPEX','PROJETO','INSPEÇÃO','ORÇAMENTO','DADOS','CONSULTORIA','OBRAS'];
   var THEMES = [['#0B1A4A','#163a96'],['#0a2540','#0f5a7a'],['#0d1b3e','#2a3f9e'],['#101a3a','#1d4fb8'],['#0b2233','#14627a'],
-                ['#0a1f5c','#0A64F5'],['#121a33','#33507a'],['#0e1a44','#25439a'],['#08203f','#0b6aa6'],['#0B1A4A','#2b3b8f']];
+                ['#0a1f5c','#0A64F5'],['#121a33','#33507a'],['#0e1a44','#25439a'],['#08203f','#0b6aa6'],['#0B1A4A','#2b3b8f'],['#0a1c4f','#1557c0']];
   var cur = 0, wt, st;
   function go(i, foco) {
     i = (i + slides.length) % slides.length; if (i === cur && !foco) return; cur = i;
