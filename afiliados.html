@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Material para afiliados | Bravalle Engenharia &amp; Consultoria</title><meta name="robots" content="noindex">
+<meta name="description" content="Artes e textos prontos para afiliados dos kits de guias técnicos da Bravalle.">
+<meta name="theme-color" content="#0B1A4A">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Bravalle Engenharia &amp; Consultoria">
+<meta property="og:title" content="Material para afiliados | Bravalle">
+<meta property="og:description" content="Artes e textos prontos para divulgar os kits de guias técnicos.">
+<meta property="og:image" content="https://bravalle.com.br/assets/og-bravalle.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>
+body.cap::before{display:none}
+body.cap{background:var(--bg)}
+.cap .topo{background:rgba(244,247,251,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.cap .topo__in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--hdr)}
+.cap .topo__logo img{height:40px;width:auto;display:block}
+.cap-menu{display:flex;gap:28px;align-items:center}
+.cap-menu a{color:var(--navy);font-weight:600;font-size:.9375rem;text-decoration:none}
+.cap-menu a:hover,.cap-menu a[aria-current]{color:var(--blue)}
+.cap-hero{padding:calc(var(--hdr) + 88px) 0 72px;background:radial-gradient(900px 600px at 85% 10%,rgba(10,100,245,.35) 0,transparent 60%),linear-gradient(160deg,#081436 0,#0B1A4A 55%,#0E2a78 100%);color:#fff}
+.cap-hero .eyebrow{color:var(--blue-2)}
+.cap-hero .eyebrow::before{background:var(--blue-2)}
+.cap-hero h1{font-size:var(--fs-xl);line-height:1.02;font-weight:800;letter-spacing:-.02em;text-transform:uppercase;max-width:14em;margin:0 0 24px}
+.cap-hero .lead{color:#C9D6F2}
+.cap-provas{display:flex;flex-wrap:wrap;gap:16px 40px;margin:40px 0 0;padding:0;list-style:none}
+.cap-provas strong{display:block;font-size:1.5rem;font-weight:800;color:#fff}
+.cap-provas span{font-size:.875rem;color:#C9D6F2}
+.cap-serie{padding:72px 0 8px;scroll-margin-top:calc(var(--hdr) + 64px)}
+.cap-serie__topo{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:28px;padding-bottom:16px;border-bottom:2px solid var(--navy)}
+.cap-serie .h3{font-size:1.5rem;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;margin:0}
+.cap-serie__topo p{margin:0;color:var(--muted)}
+.cap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px;list-style:none;margin:0;padding:0}
+.cap-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.cap-card:hover{transform:translateY(-3px);box-shadow:0 1px 2px rgba(11,26,74,.06),0 20px 40px -14px rgba(11,26,74,.28)}
+.cap-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:var(--navy);display:block}
+.cap-card__body{display:flex;flex-direction:column;flex:1;padding:20px}
+.cap-card__cod{font-size:.75rem;font-weight:700;letter-spacing:.12em;color:var(--blue);margin:0 0 6px}
+.cap-card__nome{font-size:1.0625rem;line-height:1.3;font-weight:800;margin:0 0 10px}
+.cap-card__resumo{font-size:.875rem;line-height:1.55;color:var(--muted);margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.cap-card__meta{font-size:.75rem;color:var(--steel-2);margin:0 0 16px}
+.cap-card__compra{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cap-card__preco{font-size:1.5rem;font-weight:800;color:var(--navy)}
+.cap-card__preco small{font-size:.875rem}
+.cap-como{padding:96px 0}
+.cap-passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;list-style:none;margin:32px 0 0;padding:0;counter-reset:p}
+.cap-passos li{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;counter-increment:p}
+.cap-passos li::before{content:"0" counter(p);display:block;font-weight:800;font-size:1.5rem;color:var(--blue);margin-bottom:8px}
+.cap-passos h3{font-size:1rem;font-weight:800;margin:0 0 6px}
+.cap-passos p{font-size:.9375rem;color:var(--muted);margin:0}
+.cap-emp{background:var(--navy);color:#fff;padding:88px 0}
+.cap-emp .h2{color:#fff}
+.cap-emp .lead{color:#C9D6F2;margin-bottom:32px}
+.cap-emp .acoes{display:flex;flex-wrap:wrap;gap:12px}
+.cap-rodape{background:#06112f;color:#C9D6F2;padding:40px 0;font-size:.875rem}
+.cap-rodape .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.cap-rodape a{color:#fff}
+.cap-kit__eco{font-size:.875rem;font-weight:600;color:var(--navy);margin:0 0 16px}
+@media (max-width:760px){.cap-menu a:not(.cap-menu__cta){display:none}.cap .topo__logo img{height:28px}.cap .topo__in{width:min(1240px,100% - 32px)}.cap-menu__cta{--h:38px;padding:0 14px;font-size:.8125rem}.cap-hero h1{font-size:2.25rem}.cap-hero{padding-top:calc(var(--hdr) + 48px)}.cap-serie{padding-top:56px}}
+.cap-menu a.cap-menu__cta{color:#fff}
+.cap-busca{position:sticky;top:var(--hdr);z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.cap-busca .wrap{display:flex;align-items:center;gap:12px;padding:12px 0}
+.cap-busca__rot{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap-busca input{flex:1;min-width:0;height:48px;padding:0 18px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--navy);font:600 1rem/1 Montserrat,sans-serif}
+.cap-busca input::placeholder{color:#5B6785;font-weight:500}
+.cap-busca input:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.cap-busca__kits{flex:none;padding:12px 14px;color:var(--navy);font-weight:700;font-size:.9375rem;text-decoration:none}
+.cap-busca__kits:hover{color:var(--blue)}
+.cap-busca__res{flex:none;margin:0;min-width:11em;text-align:right;font-size:.875rem;color:var(--muted)}
+.cap-temas{padding:32px 0 0;scroll-margin-top:calc(var(--hdr) + 72px)}
+.cap-temas .wrap{display:flex;flex-wrap:wrap;gap:8px}
+.cap-temas a{padding:10px 16px;border:1.5px solid var(--line);border-radius:var(--r);background:#fff;color:var(--navy);font-weight:600;font-size:.875rem;text-decoration:none}
+.cap-temas a:hover{border-color:var(--blue);color:var(--blue)}
+.cap-temas a span{color:#5B6785;margin-left:4px}
+.cap-temas a.cap-temas__kit{background:var(--navy);border-color:var(--navy);color:#fff}
+.cap-temas a.cap-temas__kit span{color:#8DBBFF}
+.cap-vazio{padding:72px 0;color:var(--muted)}
+.cap-kits{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.cap-kit__lista{margin:0 0 14px;font-size:.875rem;color:var(--muted)}
+.cap-kit__lista summary{cursor:pointer;color:var(--blue);font-weight:700;padding:6px 0}
+.cap-kit__lista ul{margin:6px 0 0;padding:0 0 0 18px}
+.cap-kit__lista li{margin:4px 0}
+.cap-kit__eco{font-size:.875rem;font-weight:600;color:var(--navy);margin:auto 0 16px}
+.cap-kit .cap-card__compra{margin-top:0}
+.cap-card__preco{white-space:nowrap}
+.cap-kit .cap-card__compra{gap:8px}
+.buscando .cap-serie__topo p{display:none}
+.buscando .cap-serie{padding-top:40px}
+.cap [hidden]{display:none!important}
+@media (max-width:760px){.cap-busca__kits,.cap-busca__res{display:none}.cap-busca .wrap{width:min(1240px,100% - 32px)}.cap-temas .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.cap-temas a{flex:none}}
+.af-regras{padding:64px 0 0}
+.af-regras .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.af-regras h2{font-size:1.25rem;font-weight:800;margin:0 0 14px}
+.af-regras section{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.af-regras ul{list-style:disc;margin:0;padding:0 0 0 18px;color:var(--muted)}
+.af-regras li{margin:8px 0;line-height:1.5}
+.af-lista{padding:48px 0 96px;scroll-margin-top:var(--hdr)}
+.af-ir{display:flex;align-items:center;gap:14px;margin:0 0 24px;font-weight:700}
+.af-ir select{height:48px;min-width:0;flex:0 1 420px;padding:0 14px;border:1.5px solid var(--line);border-radius:var(--r);background:#fff;color:var(--navy);font:600 1rem Montserrat,sans-serif}
+.af-kit{display:grid;grid-template-columns:340px 1fr;gap:32px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;margin-bottom:24px;scroll-margin-top:calc(var(--hdr) + 16px)}
+.af-img img{width:100%;height:auto;display:block;border-radius:8px}
+.af-baixar{display:flex;gap:8px;margin-top:12px}
+.af-baixar a{flex:1;text-align:center;padding:12px 6px;border:1.5px solid var(--blue);border-radius:var(--r);color:var(--blue);font-weight:700;font-size:.875rem;text-decoration:none}
+.af-baixar a:hover{background:var(--blue);color:#fff}
+.af-corpo{min-width:0}
+.af-corpo h2{font-size:1.5rem;line-height:1.2;font-weight:800;margin:0 0 6px}
+.af-dado{color:var(--muted);font-weight:600;margin:0 0 16px}
+.af-txt{border-top:1px solid var(--line);padding:14px 0}
+.af-txt summary{cursor:pointer;font-weight:700;padding:4px 0}
+.af-txt pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 .9375rem/1.6 Montserrat,sans-serif;background:var(--bg);border-radius:8px;padding:18px;margin:12px 0}
+@media (max-width:860px){.af-regras .wrap,.af-kit{grid-template-columns:1fr}.af-kit{padding:18px;gap:20px}.af-ir{flex-wrap:wrap}.af-ir select{flex:1 1 100%}}
+</style>
+</head>
+<body class="cap">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo is-solid">
+  <div class="wrap topo__in">
+    <a class="topo__logo" href="index.html" aria-label="Bravalle Engenharia &amp; Consultoria, página inicial"><img src="assets/logo-horizontal-premium.svg" alt="Bravalle Engenharia &amp; Consultoria" width="235" height="40"></a>
+    <nav class="cap-menu" aria-label="Principal">
+      <a href="index.html#servicos">Serviços</a>
+      <a href="capacitacao.html">Guias</a>
+      <a href="index.html#contato">Contato</a>
+      <a class="btn btn--primary btn--sm cap-menu__cta" href="#kits">Ver materiais</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+  <section class="cap-hero"><div class="wrap"><p class="eyebrow">Programa de afiliados</p><h1>Material pronto para divulgar</h1><p class="lead">Artes e textos dos 13 kits da Bravalle. Escolha o kit, baixe a imagem, copie o texto e troque o aviso entre colchetes pelo seu link de afiliado da Hotmart.</p></div></section>
+  <div class="af-regras"><div class="wrap">
+    <section><h2>Como usar</h2><ul><li>Peça a afiliação na Hotmart e informe onde pretende divulgar</li><li>Após a aprovação, copie o seu link de afiliado</li><li>Quadrada: feed do LinkedIn, Instagram e Facebook</li><li>Vertical: stories, status e TikTok</li><li>Confira o preço na página de compra antes de publicar</li></ul></section>
+    <section><h2>Regras de divulgação</h2><ul><li>Informe que a publicação é publicidade ou contém link de afiliado</li><li>Não prometa resultado, emprego, certificado ou economia garantida</li><li>Não anuncie desconto que não existe</li><li>Não envie mensagem em massa sem autorização de quem recebe</li><li>Não se apresente como Bravalle nem altere o logo e as artes</li><li>Não distribua os PDFs nem partes deles</li></ul></section>
+  </div></div>
+  <div class="af-lista" id="kits"><div class="wrap"><label class="af-ir">Ir para o kit <select id="ir"><option value="">Escolha</option><option value="kit-03">Kit Investiga&#231;&#227;o de causas de falha</option><option value="kit-04">Kit Seguran&#231;a e an&#225;lise de risco</option><option value="kit-05">Kit Engenharia de confiabilidade</option><option value="kit-06">Kit Gest&#227;o da manuten&#231;&#227;o e pe&#231;as</option><option value="kit-07">Kit Inspe&#231;&#227;o e manuten&#231;&#227;o preditiva</option><option value="kit-08">Kit Ferramentas da qualidade</option><option value="kit-09">Kit Seis Sigma e an&#225;lise de processo</option><option value="kit-10">Kit Qualidade industrial e auditoria</option><option value="kit-11">Kit Lean: rotina e melhoria cont&#237;nua</option><option value="kit-12">Kit Lean: fluxo e produtividade</option><option value="kit-13">Kit Obras e projetos</option><option value="kit-14">Kit Decis&#227;o financeira e investimentos</option><option value="kit-15">Kit Gest&#227;o e estrat&#233;gia</option></select></label>
+<article class="af-kit" id="kit-03"><div class="af-img"><img src="assets/af-KIT-03-quadrada.jpg" alt="Arte quadrada do Kit Investiga&#231;&#227;o de causas de falha" width="1080" height="1080" loading="lazy"><div class="af-baixar"><a href="assets/af-KIT-03-quadrada.jpg" download="bravalle-kit-03-quadrada.jpg">Baixar quadrada</a><a href="assets/af-KIT-03-vertical.jpg" download="bravalle-kit-03-vertical.jpg">Baixar vertical</a></div></div><div class="af-corpo"><h2>Kit Investiga&#231;&#227;o de causas de falha</h2><p class="af-dado">8 guias · 79 páginas · R$ 97,00</p><details class="af-txt" open><summary>Post para LinkedIn ou Facebook</summary><pre id="t-03-1">A pe&#231;a foi trocada e a falha voltou? Trocar resolve hoje. Achar a causa evita a pr&#243;xima.
+
+O Kit Investiga&#231;&#227;o de causas de falha, da Bravalle Engenharia &amp; Consultoria, re&#250;ne 8 guias em PDF, em portugu&#234;s: FMEA, Diagrama de Ishikawa, &#193;rvore de falhas e mais 5.
+
+S&#227;o 79 p&#225;ginas no total, para ler no celular ou imprimir. Os exemplos s&#227;o ilustrativos.
+
+Separados, os guias somam R$ 286. No kit, R$ 97.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+#publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-03-1">Copiar texto</button></details><details class="af-txt"><summary>E-mail</summary><pre id="t-03-2">Assunto: Quando a falha volta depois do conserto
+
+Ol&#225;, [NOME].
+
+A pe&#231;a foi trocada e a falha voltou? Trocar resolve hoje. Achar a causa evita a pr&#243;xima.
+
+Por isso indico o Kit Investiga&#231;&#227;o de causas de falha, da Bravalle Engenharia &amp; Consultoria. S&#227;o 8 guias t&#233;cnicos em PDF, com 79 p&#225;ginas no total:
+
+- 5 Porqu&#234;s
+- Diagrama de Ishikawa
+- &#201; / N&#227;o &#201;
+- Relat&#243;rio 8D
+- FRACAS
+- &#193;rvore de falhas (FTA)
+- FMEA
+- FMECA
+
+&#201; um material de apoio: n&#227;o substitui as normas, os procedimentos da sua empresa nem o profissional habilitado.
+
+Separados, os guias somam R$ 286. No kit, R$ 97, em pagamento &#250;nico pela Hotmart.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+Este e-mail cont&#233;m link de afiliado: recebo comiss&#227;o se voc&#234; comprar por ele.
+
+[SEU NOME]</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-03-2">Copiar texto</button></details><details class="af-txt"><summary>Texto curto para stories e vídeo</summary><pre id="t-03-3">A pe&#231;a foi trocada e a falha voltou? Trocar resolve hoje. Achar a causa evita a pr&#243;xima.
+8 guias em PDF no Kit Investiga&#231;&#227;o de causas de falha. Link na bio. #publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-03-3">Copiar texto</button></details></div></article>
+<article class="af-kit" id="kit-04"><div class="af-img"><img src="assets/af-KIT-04-quadrada.jpg" alt="Arte quadrada do Kit Seguran&#231;a e an&#225;lise de risco" width="1080" height="1080" loading="lazy"><div class="af-baixar"><a href="assets/af-KIT-04-quadrada.jpg" download="bravalle-kit-04-quadrada.jpg">Baixar quadrada</a><a href="assets/af-KIT-04-vertical.jpg" download="bravalle-kit-04-vertical.jpg">Baixar vertical</a></div></div><div class="af-corpo"><h2>Kit Seguran&#231;a e an&#225;lise de risco</h2><p class="af-dado">12 guias · 122 páginas · R$ 147,00</p><details class="af-txt" open><summary>Post para LinkedIn ou Facebook</summary><pre id="t-04-1">O melhor momento para enxergar o risco &#233; antes de pegar a ferramenta.
+
+O Kit Seguran&#231;a e an&#225;lise de risco, da Bravalle Engenharia &amp; Consultoria, re&#250;ne 12 guias em PDF, em portugu&#234;s: Matriz de risco, APR, Bloqueio e etiquetagem e mais 9.
+
+S&#227;o 122 p&#225;ginas no total, para ler no celular ou imprimir. Os exemplos s&#227;o ilustrativos.
+
+Separados, os guias somam R$ 404. No kit, R$ 147.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+#publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-04-1">Copiar texto</button></details><details class="af-txt"><summary>E-mail</summary><pre id="t-04-2">Assunto: Enxergar o risco antes da tarefa
+
+Ol&#225;, [NOME].
+
+O melhor momento para enxergar o risco &#233; antes de pegar a ferramenta.
+
+Por isso indico o Kit Seguran&#231;a e an&#225;lise de risco, da Bravalle Engenharia &amp; Consultoria. S&#227;o 12 guias t&#233;cnicos em PDF, com 122 p&#225;ginas no total:
+
+- An&#225;lise de seguran&#231;a da tarefa
+- APR: an&#225;lise preliminar de risco
+- &#193;rvore de eventos (ETA)
+- Bloqueio e etiquetagem (LOTO)
+- Bow-tie
+- HAZOP
+- HRN
+- LOPA
+- Matriz de risco
+- Matriz GUT
+- Modelo do queijo su&#237;&#231;o
+- What-if: e se?
+
+&#201; um material de apoio: n&#227;o substitui as normas, os procedimentos da sua empresa nem o profissional habilitado.
+
+Separados, os guias somam R$ 404. No kit, R$ 147, em pagamento &#250;nico pela Hotmart.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+Este e-mail cont&#233;m link de afiliado: recebo comiss&#227;o se voc&#234; comprar por ele.
+
+[SEU NOME]</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-04-2">Copiar texto</button></details><details class="af-txt"><summary>Texto curto para stories e vídeo</summary><pre id="t-04-3">O melhor momento para enxergar o risco &#233; antes de pegar a ferramenta.
+12 guias em PDF no Kit Seguran&#231;a e an&#225;lise de risco. Link na bio. #publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-04-3">Copiar texto</button></details></div></article>
+<article class="af-kit" id="kit-05"><div class="af-img"><img src="assets/af-KIT-05-quadrada.jpg" alt="Arte quadrada do Kit Engenharia de confiabilidade" width="1080" height="1080" loading="lazy"><div class="af-baixar"><a href="assets/af-KIT-05-quadrada.jpg" download="bravalle-kit-05-quadrada.jpg">Baixar quadrada</a><a href="assets/af-KIT-05-vertical.jpg" download="bravalle-kit-05-vertical.jpg">Baixar vertical</a></div></div><div class="af-corpo"><h2>Kit Engenharia de confiabilidade</h2><p class="af-dado">13 guias · 131 páginas · R$ 147,00</p><details class="af-txt" open><summary>Post para LinkedIn ou Facebook</summary><pre id="t-05-1">Quando essa m&#225;quina deve falhar de novo? A resposta come&#231;a no hist&#243;rico, n&#227;o no palpite.
+
+O Kit Engenharia de confiabilidade, da Bravalle Engenharia &amp; Consultoria, re&#250;ne 13 guias em PDF, em portugu&#234;s: MTBF e MTTR, An&#225;lise de Weibull, RCM e mais 10.
+
+S&#227;o 131 p&#225;ginas no total, para ler no celular ou imprimir. Os exemplos s&#227;o ilustrativos.
+
+Separados, os guias somam R$ 481. No kit, R$ 147.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+#publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-05-1">Copiar texto</button></details><details class="af-txt"><summary>E-mail</summary><pre id="t-05-2">Assunto: Do hist&#243;rico de falhas &#224; decis&#227;o
+
+Ol&#225;, [NOME].
+
+Quando essa m&#225;quina deve falhar de novo? A resposta come&#231;a no hist&#243;rico, n&#227;o no palpite.
+
+Por isso indico o Kit Engenharia de confiabilidade, da Bravalle Engenharia &amp; Consultoria. S&#227;o 13 guias t&#233;cnicos em PDF, com 131 p&#225;ginas no total:
+
+- An&#225;lise de Markov
+- An&#225;lise de Weibull
+- An&#225;lise RAM
+- Crow-AMSAA
+- Curva da banheira
+- Curva P-F
+- Diagrama de blocos (RBD)
+- Diagrama Jack-Knife
+- MTBF, MTTR e disponibilidade
+- MTTF
+- RCM
+- Simula&#231;&#227;o de Monte Carlo
+- Teste de vida acelerado
+
+&#201; um material de apoio: n&#227;o substitui as normas, os procedimentos da sua empresa nem o profissional habilitado.
+
+Separados, os guias somam R$ 481. No kit, R$ 147, em pagamento &#250;nico pela Hotmart.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+Este e-mail cont&#233;m link de afiliado: recebo comiss&#227;o se voc&#234; comprar por ele.
+
+[SEU NOME]</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-05-2">Copiar texto</button></details><details class="af-txt"><summary>Texto curto para stories e vídeo</summary><pre id="t-05-3">Quando essa m&#225;quina deve falhar de novo? A resposta come&#231;a no hist&#243;rico, n&#227;o no palpite.
+13 guias em PDF no Kit Engenharia de confiabilidade. Link na bio. #publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-05-3">Copiar texto</button></details></div></article>
+<article class="af-kit" id="kit-06"><div class="af-img"><img src="assets/af-KIT-06-quadrada.jpg" alt="Arte quadrada do Kit Gest&#227;o da manuten&#231;&#227;o e pe&#231;as" width="1080" height="1080" loading="lazy"><div class="af-baixar"><a href="assets/af-KIT-06-quadrada.jpg" download="bravalle-kit-06-quadrada.jpg">Baixar quadrada</a><a href="assets/af-KIT-06-vertical.jpg" download="bravalle-kit-06-vertical.jpg">Baixar vertical</a></div></div><div class="af-corpo"><h2>Kit Gest&#227;o da manuten&#231;&#227;o e pe&#231;as</h2><p class="af-dado">14 guias · 143 páginas · R$ 147,00</p><details class="af-txt" open><summary>Post para LinkedIn ou Facebook</summary><pre id="t-06-1">Tudo &#233; urgente na manuten&#231;&#227;o? Ent&#227;o falta crit&#233;rio para decidir o que vem primeiro.
+
+O Kit Gest&#227;o da manuten&#231;&#227;o e pe&#231;as, da Bravalle Engenharia &amp; Consultoria, re&#250;ne 14 guias em PDF, em portugu&#234;s: Criticidade ABC, Backlog, Plano preventivo e mais 11.
+
+S&#227;o 143 p&#225;ginas no total, para ler no celular ou imprimir. Os exemplos s&#227;o ilustrativos.
+
+Separados, os guias somam R$ 518. No kit, R$ 147.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+#publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-06-1">Copiar texto</button></details><details class="af-txt"><summary>E-mail</summary><pre id="t-06-2">Assunto: Crit&#233;rio para priorizar a manuten&#231;&#227;o
+
+Ol&#225;, [NOME].
+
+Tudo &#233; urgente na manuten&#231;&#227;o? Ent&#227;o falta crit&#233;rio para decidir o que vem primeiro.
+
+Por isso indico o Kit Gest&#227;o da manuten&#231;&#227;o e pe&#231;as, da Bravalle Engenharia &amp; Consultoria. S&#227;o 14 guias t&#233;cnicos em PDF, com 143 p&#225;ginas no total:
+
+- Backlog e programa&#231;&#227;o
+- Criticidade ABC
+- Manuten&#231;&#227;o aut&#244;noma
+- Manuten&#231;&#227;o baseada em condi&#231;&#227;o
+- Maturidade da manuten&#231;&#227;o
+- Plano preventivo
+- PMO: otimiza&#231;&#227;o do plano preventivo
+- RBI: inspe&#231;&#227;o baseada em risco
+- Tempo de chave (wrench time)
+- Tipos de manuten&#231;&#227;o
+- TPM
+- Curva ABC/XYZ de pe&#231;as
+- Lote econ&#244;mico de compra
+- Ponto de reposi&#231;&#227;o e estoque de seguran&#231;a
+
+&#201; um material de apoio: n&#227;o substitui as normas, os procedimentos da sua empresa nem o profissional habilitado.
+
+Separados, os guias somam R$ 518. No kit, R$ 147, em pagamento &#250;nico pela Hotmart.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+Este e-mail cont&#233;m link de afiliado: recebo comiss&#227;o se voc&#234; comprar por ele.
+
+[SEU NOME]</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-06-2">Copiar texto</button></details><details class="af-txt"><summary>Texto curto para stories e vídeo</summary><pre id="t-06-3">Tudo &#233; urgente na manuten&#231;&#227;o? Ent&#227;o falta crit&#233;rio para decidir o que vem primeiro.
+14 guias em PDF no Kit Gest&#227;o da manuten&#231;&#227;o e pe&#231;as. Link na bio. #publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-06-3">Copiar texto</button></details></div></article>
+<article class="af-kit" id="kit-07"><div class="af-img"><img src="assets/af-KIT-07-quadrada.jpg" alt="Arte quadrada do Kit Inspe&#231;&#227;o e manuten&#231;&#227;o preditiva" width="1080" height="1080" loading="lazy"><div class="af-baixar"><a href="assets/af-KIT-07-quadrada.jpg" download="bravalle-kit-07-quadrada.jpg">Baixar quadrada</a><a href="assets/af-KIT-07-vertical.jpg" download="bravalle-kit-07-vertical.jpg">Baixar vertical</a></div></div><div class="af-corpo"><h2>Kit Inspe&#231;&#227;o e manuten&#231;&#227;o preditiva</h2><p class="af-dado">6 guias · 60 páginas · R$ 97,00</p><details class="af-txt" open><summary>Post para LinkedIn ou Facebook</summary><pre id="t-07-1">Muitos defeitos d&#227;o sinal antes da parada. A quest&#227;o &#233; saber onde olhar.
+
+O Kit Inspe&#231;&#227;o e manuten&#231;&#227;o preditiva, da Bravalle Engenharia &amp; Consultoria, re&#250;ne 6 guias em PDF, em portugu&#234;s: An&#225;lise de vibra&#231;&#227;o, Termografia, An&#225;lise de &#243;leo e mais 3.
+
+S&#227;o 60 p&#225;ginas no total, para ler no celular ou imprimir. Os exemplos s&#227;o ilustrativos.
+
+Separados, os guias somam R$ 222. No kit, R$ 97.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+#publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-07-1">Copiar texto</button></details><details class="af-txt"><summary>E-mail</summary><pre id="t-07-2">Assunto: Encontrar o defeito no come&#231;o
+
+Ol&#225;, [NOME].
+
+Muitos defeitos d&#227;o sinal antes da parada. A quest&#227;o &#233; saber onde olhar.
+
+Por isso indico o Kit Inspe&#231;&#227;o e manuten&#231;&#227;o preditiva, da Bravalle Engenharia &amp; Consultoria. S&#227;o 6 guias t&#233;cnicos em PDF, com 60 p&#225;ginas no total:
+
+- An&#225;lise de circuito de motor
+- An&#225;lise de &#243;leo
+- An&#225;lise de vibra&#231;&#227;o
+- Ensaios n&#227;o destrutivos
+- Termografia
+- Ultrassom na manuten&#231;&#227;o
+
+&#201; um material de apoio: n&#227;o substitui as normas, os procedimentos da sua empresa nem o profissional habilitado.
+
+Separados, os guias somam R$ 222. No kit, R$ 97, em pagamento &#250;nico pela Hotmart.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+Este e-mail cont&#233;m link de afiliado: recebo comiss&#227;o se voc&#234; comprar por ele.
+
+[SEU NOME]</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-07-2">Copiar texto</button></details><details class="af-txt"><summary>Texto curto para stories e vídeo</summary><pre id="t-07-3">Muitos defeitos d&#227;o sinal antes da parada. A quest&#227;o &#233; saber onde olhar.
+6 guias em PDF no Kit Inspe&#231;&#227;o e manuten&#231;&#227;o preditiva. Link na bio. #publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-07-3">Copiar texto</button></details></div></article>
+<article class="af-kit" id="kit-08"><div class="af-img"><img src="assets/af-KIT-08-quadrada.jpg" alt="Arte quadrada do Kit Ferramentas da qualidade" width="1080" height="1080" loading="lazy"><div class="af-baixar"><a href="assets/af-KIT-08-quadrada.jpg" download="bravalle-kit-08-quadrada.jpg">Baixar quadrada</a><a href="assets/af-KIT-08-vertical.jpg" download="bravalle-kit-08-vertical.jpg">Baixar vertical</a></div></div><div class="af-corpo"><h2>Kit Ferramentas da qualidade</h2><p class="af-dado">14 guias · 143 páginas · R$ 147,00</p><details class="af-txt" open><summary>Post para LinkedIn ou Facebook</summary><pre id="t-08-1">Problema que sempre volta costuma ser problema mal investigado.
+
+O Kit Ferramentas da qualidade, da Bravalle Engenharia &amp; Consultoria, re&#250;ne 14 guias em PDF, em portugu&#234;s: PDCA, Gr&#225;fico de Pareto, MASP e mais 11.
+
+S&#227;o 143 p&#225;ginas no total, para ler no celular ou imprimir. Os exemplos s&#227;o ilustrativos.
+
+Separados, os guias somam R$ 488. No kit, R$ 147.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+#publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-08-1">Copiar texto</button></details><details class="af-txt"><summary>E-mail</summary><pre id="t-08-2">Assunto: Resolver o problema pela causa
+
+Ol&#225;, [NOME].
+
+Problema que sempre volta costuma ser problema mal investigado.
+
+Por isso indico o Kit Ferramentas da qualidade, da Bravalle Engenharia &amp; Consultoria. S&#227;o 14 guias t&#233;cnicos em PDF, com 143 p&#225;ginas no total:
+
+- Brainstorming
+- Carta de controle
+- Diagrama de afinidades
+- Diagrama de dispers&#227;o
+- Diagrama de inter-rela&#231;&#245;es
+- Fluxograma de processo
+- Folha de verifica&#231;&#227;o
+- Gr&#225;fico de Pareto
+- Histograma
+- PDPC: plano de conting&#234;ncia
+- MASP
+- PDCA
+- Relat&#243;rio A3
+- SDCA e padroniza&#231;&#227;o
+
+&#201; um material de apoio: n&#227;o substitui as normas, os procedimentos da sua empresa nem o profissional habilitado.
+
+Separados, os guias somam R$ 488. No kit, R$ 147, em pagamento &#250;nico pela Hotmart.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+Este e-mail cont&#233;m link de afiliado: recebo comiss&#227;o se voc&#234; comprar por ele.
+
+[SEU NOME]</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-08-2">Copiar texto</button></details><details class="af-txt"><summary>Texto curto para stories e vídeo</summary><pre id="t-08-3">Problema que sempre volta costuma ser problema mal investigado.
+14 guias em PDF no Kit Ferramentas da qualidade. Link na bio. #publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-08-3">Copiar texto</button></details></div></article>
+<article class="af-kit" id="kit-09"><div class="af-img"><img src="assets/af-KIT-09-quadrada.jpg" alt="Arte quadrada do Kit Seis Sigma e an&#225;lise de processo" width="1080" height="1080" loading="lazy"><div class="af-baixar"><a href="assets/af-KIT-09-quadrada.jpg" download="bravalle-kit-09-quadrada.jpg">Baixar quadrada</a><a href="assets/af-KIT-09-vertical.jpg" download="bravalle-kit-09-vertical.jpg">Baixar vertical</a></div></div><div class="af-corpo"><h2>Kit Seis Sigma e an&#225;lise de processo</h2><p class="af-dado">10 guias · 100 páginas · R$ 147,00</p><details class="af-txt" open><summary>Post para LinkedIn ou Facebook</summary><pre id="t-09-1">Antes de ajustar o processo, vale saber se ele &#233; capaz e se a medi&#231;&#227;o &#233; confi&#225;vel.
+
+O Kit Seis Sigma e an&#225;lise de processo, da Bravalle Engenharia &amp; Consultoria, re&#250;ne 10 guias em PDF, em portugu&#234;s: DMAIC, Cp e Cpk, SIPOC e mais 7.
+
+S&#227;o 100 p&#225;ginas no total, para ler no celular ou imprimir. Os exemplos s&#227;o ilustrativos.
+
+Separados, os guias somam R$ 350. No kit, R$ 147.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+#publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-09-1">Copiar texto</button></details><details class="af-txt"><summary>E-mail</summary><pre id="t-09-2">Assunto: Medir antes de ajustar o processo
+
+Ol&#225;, [NOME].
+
+Antes de ajustar o processo, vale saber se ele &#233; capaz e se a medi&#231;&#227;o &#233; confi&#225;vel.
+
+Por isso indico o Kit Seis Sigma e an&#225;lise de processo, da Bravalle Engenharia &amp; Consultoria. S&#227;o 10 guias t&#233;cnicos em PDF, com 100 p&#225;ginas no total:
+
+- An&#225;lise de regress&#227;o
+- &#193;rvore CTQ
+- Cp e Cpk
+- DMAIC
+- DOE: planejamento de experimentos
+- DPMO e n&#237;vel sigma
+- First Pass Yield (FPY)
+- Modelo Kano
+- MSA: an&#225;lise do sistema de medi&#231;&#227;o
+- SIPOC
+
+&#201; um material de apoio: n&#227;o substitui as normas, os procedimentos da sua empresa nem o profissional habilitado.
+
+Separados, os guias somam R$ 350. No kit, R$ 147, em pagamento &#250;nico pela Hotmart.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+Este e-mail cont&#233;m link de afiliado: recebo comiss&#227;o se voc&#234; comprar por ele.
+
+[SEU NOME]</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-09-2">Copiar texto</button></details><details class="af-txt"><summary>Texto curto para stories e vídeo</summary><pre id="t-09-3">Antes de ajustar o processo, vale saber se ele &#233; capaz e se a medi&#231;&#227;o &#233; confi&#225;vel.
+10 guias em PDF no Kit Seis Sigma e an&#225;lise de processo. Link na bio. #publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-09-3">Copiar texto</button></details></div></article>
+<article class="af-kit" id="kit-10"><div class="af-img"><img src="assets/af-KIT-10-quadrada.jpg" alt="Arte quadrada do Kit Qualidade industrial e auditoria" width="1080" height="1080" loading="lazy"><div class="af-baixar"><a href="assets/af-KIT-10-quadrada.jpg" download="bravalle-kit-10-quadrada.jpg">Baixar quadrada</a><a href="assets/af-KIT-10-vertical.jpg" download="bravalle-kit-10-vertical.jpg">Baixar vertical</a></div></div><div class="af-corpo"><h2>Kit Qualidade industrial e auditoria</h2><p class="af-dado">9 guias · 90 páginas · R$ 97,00</p><details class="af-txt" open><summary>Post para LinkedIn ou Facebook</summary><pre id="t-10-1">Auditoria chegando n&#227;o precisa virar correria.
+
+O Kit Qualidade industrial e auditoria, da Bravalle Engenharia &amp; Consultoria, re&#250;ne 9 guias em PDF, em portugu&#234;s: Auditoria interna ISO 9001, Plano de controle, APQP e mais 6.
+
+S&#227;o 90 p&#225;ginas no total, para ler no celular ou imprimir. Os exemplos s&#227;o ilustrativos.
+
+Separados, os guias somam R$ 333. No kit, R$ 97.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+#publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-10-1">Copiar texto</button></details><details class="af-txt"><summary>E-mail</summary><pre id="t-10-2">Assunto: Preparar a auditoria sem correria
+
+Ol&#225;, [NOME].
+
+Auditoria chegando n&#227;o precisa virar correria.
+
+Por isso indico o Kit Qualidade industrial e auditoria, da Bravalle Engenharia &amp; Consultoria. S&#227;o 9 guias t&#233;cnicos em PDF, com 90 p&#225;ginas no total:
+
+- APQP
+- Auditoria interna ISO 9001
+- CAPA: a&#231;&#227;o corretiva e preventiva
+- Custos da qualidade
+- Inspe&#231;&#227;o por amostragem
+- Plano de controle
+- PPAP
+- QFD: casa da qualidade
+- TQM: gest&#227;o da qualidade total
+
+&#201; um material de apoio: n&#227;o substitui as normas, os procedimentos da sua empresa nem o profissional habilitado.
+
+Separados, os guias somam R$ 333. No kit, R$ 97, em pagamento &#250;nico pela Hotmart.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+Este e-mail cont&#233;m link de afiliado: recebo comiss&#227;o se voc&#234; comprar por ele.
+
+[SEU NOME]</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-10-2">Copiar texto</button></details><details class="af-txt"><summary>Texto curto para stories e vídeo</summary><pre id="t-10-3">Auditoria chegando n&#227;o precisa virar correria.
+9 guias em PDF no Kit Qualidade industrial e auditoria. Link na bio. #publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-10-3">Copiar texto</button></details></div></article>
+<article class="af-kit" id="kit-11"><div class="af-img"><img src="assets/af-KIT-11-quadrada.jpg" alt="Arte quadrada do Kit Lean: rotina e melhoria cont&#237;nua" width="1080" height="1080" loading="lazy"><div class="af-baixar"><a href="assets/af-KIT-11-quadrada.jpg" download="bravalle-kit-11-quadrada.jpg">Baixar quadrada</a><a href="assets/af-KIT-11-vertical.jpg" download="bravalle-kit-11-vertical.jpg">Baixar vertical</a></div></div><div class="af-corpo"><h2>Kit Lean: rotina e melhoria cont&#237;nua</h2><p class="af-dado">11 guias · 110 páginas · R$ 147,00</p><details class="af-txt" open><summary>Post para LinkedIn ou Facebook</summary><pre id="t-11-1">5S n&#227;o &#233; faxina. &#201; m&#233;todo, e o dif&#237;cil &#233; manter depois da primeira semana.
+
+O Kit Lean: rotina e melhoria cont&#237;nua, da Bravalle Engenharia &amp; Consultoria, re&#250;ne 11 guias em PDF, em portugu&#234;s: 5S, Kaizen, Gemba e mais 8.
+
+S&#227;o 110 p&#225;ginas no total, para ler no celular ou imprimir. Os exemplos s&#227;o ilustrativos.
+
+Separados, os guias somam R$ 337. No kit, R$ 147.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+#publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-11-1">Copiar texto</button></details><details class="af-txt"><summary>E-mail</summary><pre id="t-11-2">Assunto: Melhoria cont&#237;nua que se mant&#233;m
+
+Ol&#225;, [NOME].
+
+5S n&#227;o &#233; faxina. &#201; m&#233;todo, e o dif&#237;cil &#233; manter depois da primeira semana.
+
+Por isso indico o Kit Lean: rotina e melhoria cont&#237;nua, da Bravalle Engenharia &amp; Consultoria. S&#227;o 11 guias t&#233;cnicos em PDF, com 110 p&#225;ginas no total:
+
+- 5S
+- Andon
+- Gemba
+- Gest&#227;o &#224; vista
+- Kaikaku
+- Kaizen
+- Os 8 desperd&#237;cios
+- Poka-yoke
+- Trabalho padronizado
+- Jidoka
+- Toyota Kata
+
+&#201; um material de apoio: n&#227;o substitui as normas, os procedimentos da sua empresa nem o profissional habilitado.
+
+Separados, os guias somam R$ 337. No kit, R$ 147, em pagamento &#250;nico pela Hotmart.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+Este e-mail cont&#233;m link de afiliado: recebo comiss&#227;o se voc&#234; comprar por ele.
+
+[SEU NOME]</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-11-2">Copiar texto</button></details><details class="af-txt"><summary>Texto curto para stories e vídeo</summary><pre id="t-11-3">5S n&#227;o &#233; faxina. &#201; m&#233;todo, e o dif&#237;cil &#233; manter depois da primeira semana.
+11 guias em PDF no Kit Lean: rotina e melhoria cont&#237;nua. Link na bio. #publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-11-3">Copiar texto</button></details></div></article>
+<article class="af-kit" id="kit-12"><div class="af-img"><img src="assets/af-KIT-12-quadrada.jpg" alt="Arte quadrada do Kit Lean: fluxo e produtividade" width="1080" height="1080" loading="lazy"><div class="af-baixar"><a href="assets/af-KIT-12-quadrada.jpg" download="bravalle-kit-12-quadrada.jpg">Baixar quadrada</a><a href="assets/af-KIT-12-vertical.jpg" download="bravalle-kit-12-vertical.jpg">Baixar vertical</a></div></div><div class="af-corpo"><h2>Kit Lean: fluxo e produtividade</h2><p class="af-dado">12 guias · 120 páginas · R$ 147,00</p><details class="af-txt" open><summary>Post para LinkedIn ou Facebook</summary><pre id="t-12-1">A linha est&#225; sempre ocupada, mas o pedido atrasa. O gargalo est&#225; em algum lugar.
+
+O Kit Lean: fluxo e produtividade, da Bravalle Engenharia &amp; Consultoria, re&#250;ne 12 guias em PDF, em portugu&#234;s: OEE, VSM, Kanban e mais 9.
+
+S&#227;o 120 p&#225;ginas no total, para ler no celular ou imprimir. Os exemplos s&#227;o ilustrativos.
+
+Separados, os guias somam R$ 434. No kit, R$ 147.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+#publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-12-1">Copiar texto</button></details><details class="af-txt"><summary>E-mail</summary><pre id="t-12-2">Assunto: Onde est&#225; o gargalo da produ&#231;&#227;o
+
+Ol&#225;, [NOME].
+
+A linha est&#225; sempre ocupada, mas o pedido atrasa. O gargalo est&#225; em algum lugar.
+
+Por isso indico o Kit Lean: fluxo e produtividade, da Bravalle Engenharia &amp; Consultoria. S&#227;o 12 guias t&#233;cnicos em PDF, com 120 p&#225;ginas no total:
+
+- Diagrama de espaguete
+- Heijunka
+- Hoshin Kanri
+- Just in Time
+- Kanban
+- Lead time
+- OEE
+- SMED: troca r&#225;pida
+- Takt time
+- Teoria das restri&#231;&#245;es (TOC)
+- VSM: mapa do fluxo de valor
+- Yamazumi
+
+&#201; um material de apoio: n&#227;o substitui as normas, os procedimentos da sua empresa nem o profissional habilitado.
+
+Separados, os guias somam R$ 434. No kit, R$ 147, em pagamento &#250;nico pela Hotmart.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+Este e-mail cont&#233;m link de afiliado: recebo comiss&#227;o se voc&#234; comprar por ele.
+
+[SEU NOME]</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-12-2">Copiar texto</button></details><details class="af-txt"><summary>Texto curto para stories e vídeo</summary><pre id="t-12-3">A linha est&#225; sempre ocupada, mas o pedido atrasa. O gargalo est&#225; em algum lugar.
+12 guias em PDF no Kit Lean: fluxo e produtividade. Link na bio. #publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-12-3">Copiar texto</button></details></div></article>
+<article class="af-kit" id="kit-13"><div class="af-img"><img src="assets/af-KIT-13-quadrada.jpg" alt="Arte quadrada do Kit Obras e projetos" width="1080" height="1080" loading="lazy"><div class="af-baixar"><a href="assets/af-KIT-13-quadrada.jpg" download="bravalle-kit-13-quadrada.jpg">Baixar quadrada</a><a href="assets/af-KIT-13-vertical.jpg" download="bravalle-kit-13-vertical.jpg">Baixar vertical</a></div></div><div class="af-corpo"><h2>Kit Obras e projetos</h2><p class="af-dado">13 guias · 130 páginas · R$ 147,00</p><details class="af-txt" open><summary>Post para LinkedIn ou Facebook</summary><pre id="t-13-1">Obra atrasada raramente atrasa de uma vez. O sinal aparece antes, no avan&#231;o de cada semana.
+
+O Kit Obras e projetos, da Bravalle Engenharia &amp; Consultoria, re&#250;ne 13 guias em PDF, em portugu&#234;s: Cronograma de obra, Curva S, EAP e mais 10.
+
+S&#227;o 130 p&#225;ginas no total, para ler no celular ou imprimir. Os exemplos s&#227;o ilustrativos.
+
+Separados, os guias somam R$ 461. No kit, R$ 147.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+#publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-13-1">Copiar texto</button></details><details class="af-txt"><summary>E-mail</summary><pre id="t-13-2">Assunto: Perceber o atraso da obra mais cedo
+
+Ol&#225;, [NOME].
+
+Obra atrasada raramente atrasa de uma vez. O sinal aparece antes, no avan&#231;o de cada semana.
+
+Por isso indico o Kit Obras e projetos, da Bravalle Engenharia &amp; Consultoria. S&#227;o 13 guias t&#233;cnicos em PDF, com 130 p&#225;ginas no total:
+
+- Caminho cr&#237;tico
+- Corrente cr&#237;tica (CCPM)
+- Cronograma de obra
+- Curva S
+- EAP: estrutura anal&#237;tica do projeto
+- Last Planner System
+- Li&#231;&#245;es aprendidas
+- Linha de balan&#231;o
+- Partes interessadas
+- PERT
+- Registro de riscos do projeto
+- Scrum
+- Valor agregado (EVM)
+
+&#201; um material de apoio: n&#227;o substitui as normas, os procedimentos da sua empresa nem o profissional habilitado.
+
+Separados, os guias somam R$ 461. No kit, R$ 147, em pagamento &#250;nico pela Hotmart.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+Este e-mail cont&#233;m link de afiliado: recebo comiss&#227;o se voc&#234; comprar por ele.
+
+[SEU NOME]</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-13-2">Copiar texto</button></details><details class="af-txt"><summary>Texto curto para stories e vídeo</summary><pre id="t-13-3">Obra atrasada raramente atrasa de uma vez. O sinal aparece antes, no avan&#231;o de cada semana.
+13 guias em PDF no Kit Obras e projetos. Link na bio. #publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-13-3">Copiar texto</button></details></div></article>
+<article class="af-kit" id="kit-14"><div class="af-img"><img src="assets/af-KIT-14-quadrada.jpg" alt="Arte quadrada do Kit Decis&#227;o financeira e investimentos" width="1080" height="1080" loading="lazy"><div class="af-baixar"><a href="assets/af-KIT-14-quadrada.jpg" download="bravalle-kit-14-quadrada.jpg">Baixar quadrada</a><a href="assets/af-KIT-14-vertical.jpg" download="bravalle-kit-14-vertical.jpg">Baixar vertical</a></div></div><div class="af-corpo"><h2>Kit Decis&#227;o financeira e investimentos</h2><p class="af-dado">6 guias · 55 páginas · R$ 97,00</p><details class="af-txt" open><summary>Post para LinkedIn ou Facebook</summary><pre id="t-14-1">Consertar, reformar ou comprar novo? Compare os n&#250;meros antes de pedir a verba.
+
+O Kit Decis&#227;o financeira e investimentos, da Bravalle Engenharia &amp; Consultoria, re&#250;ne 6 guias em PDF, em portugu&#234;s: Payback, VPL e TIR, CAPEX e OPEX, Custo da parada e mais 3.
+
+S&#227;o 55 p&#225;ginas no total, para ler no celular ou imprimir. Os exemplos s&#227;o ilustrativos.
+
+Separados, os guias somam R$ 222. No kit, R$ 97.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+#publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-14-1">Copiar texto</button></details><details class="af-txt"><summary>E-mail</summary><pre id="t-14-2">Assunto: Comparar antes de investir
+
+Ol&#225;, [NOME].
+
+Consertar, reformar ou comprar novo? Compare os n&#250;meros antes de pedir a verba.
+
+Por isso indico o Kit Decis&#227;o financeira e investimentos, da Bravalle Engenharia &amp; Consultoria. S&#227;o 6 guias t&#233;cnicos em PDF, com 55 p&#225;ginas no total:
+
+- &#193;rvore de decis&#227;o
+- CAPEX e OPEX
+- Custo da falha e da parada
+- Custo do ciclo de vida e TCO
+- Priorizar investimentos
+- Viabilidade: payback, VPL e TIR
+
+&#201; um material de apoio: n&#227;o substitui as normas, os procedimentos da sua empresa nem o profissional habilitado.
+
+Separados, os guias somam R$ 222. No kit, R$ 97, em pagamento &#250;nico pela Hotmart.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+Este e-mail cont&#233;m link de afiliado: recebo comiss&#227;o se voc&#234; comprar por ele.
+
+[SEU NOME]</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-14-2">Copiar texto</button></details><details class="af-txt"><summary>Texto curto para stories e vídeo</summary><pre id="t-14-3">Consertar, reformar ou comprar novo? Compare os n&#250;meros antes de pedir a verba.
+6 guias em PDF no Kit Decis&#227;o financeira e investimentos. Link na bio. #publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-14-3">Copiar texto</button></details></div></article>
+<article class="af-kit" id="kit-15"><div class="af-img"><img src="assets/af-KIT-15-quadrada.jpg" alt="Arte quadrada do Kit Gest&#227;o e estrat&#233;gia" width="1080" height="1080" loading="lazy"><div class="af-baixar"><a href="assets/af-KIT-15-quadrada.jpg" download="bravalle-kit-15-quadrada.jpg">Baixar quadrada</a><a href="assets/af-KIT-15-vertical.jpg" download="bravalle-kit-15-vertical.jpg">Baixar vertical</a></div></div><div class="af-corpo"><h2>Kit Gest&#227;o e estrat&#233;gia</h2><p class="af-dado">14 guias · 142 páginas · R$ 147,00</p><details class="af-txt" open><summary>Post para LinkedIn ou Facebook</summary><pre id="t-15-1">Muita reuni&#227;o e pouca decis&#227;o? Comece pela an&#225;lise e termine com meta, dono e prazo.
+
+O Kit Gest&#227;o e estrat&#233;gia, da Bravalle Engenharia &amp; Consultoria, re&#250;ne 14 guias em PDF, em portugu&#234;s: OKR, An&#225;lise SWOT, BSC e mais 11.
+
+S&#227;o 142 p&#225;ginas no total, para ler no celular ou imprimir. Os exemplos s&#227;o ilustrativos.
+
+Separados, os guias somam R$ 418. No kit, R$ 147.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+#publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-15-1">Copiar texto</button></details><details class="af-txt"><summary>E-mail</summary><pre id="t-15-2">Assunto: Da an&#225;lise &#224; meta com respons&#225;vel
+
+Ol&#225;, [NOME].
+
+Muita reuni&#227;o e pouca decis&#227;o? Comece pela an&#225;lise e termine com meta, dono e prazo.
+
+Por isso indico o Kit Gest&#227;o e estrat&#233;gia, da Bravalle Engenharia &amp; Consultoria. S&#227;o 14 guias t&#233;cnicos em PDF, com 142 p&#225;ginas no total:
+
+- 5W2H
+- AHP
+- An&#225;lise PESTEL
+- An&#225;lise SWOT
+- Autoavalia&#231;&#227;o ISO 55001
+- Benchmarking
+- BSC: balanced scorecard
+- Canvas do modelo de neg&#243;cio
+- Esfor&#231;o &#215; Impacto
+- Matriz de Eisenhower
+- Matriz RACI
+- Metas e reuni&#227;o de resultados
+- Metas SMART
+- OKR
+
+&#201; um material de apoio: n&#227;o substitui as normas, os procedimentos da sua empresa nem o profissional habilitado.
+
+Separados, os guias somam R$ 418. No kit, R$ 147, em pagamento &#250;nico pela Hotmart.
+
+Conhe&#231;a: [SEU LINK DE AFILIADO]
+
+Este e-mail cont&#233;m link de afiliado: recebo comiss&#227;o se voc&#234; comprar por ele.
+
+[SEU NOME]</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-15-2">Copiar texto</button></details><details class="af-txt"><summary>Texto curto para stories e vídeo</summary><pre id="t-15-3">Muita reuni&#227;o e pouca decis&#227;o? Comece pela an&#225;lise e termine com meta, dono e prazo.
+14 guias em PDF no Kit Gest&#227;o e estrat&#233;gia. Link na bio. #publicidade</pre><button class="btn btn--primary btn--sm" type="button" data-copiar="t-15-3">Copiar texto</button></details></div></article>
+<p>Dúvidas sobre o programa: <a href="mailto:contato@bravalle.com.br">contato@bravalle.com.br</a></p></div></div>
+</main>
+<footer class="cap-rodape">
+  <div class="wrap">
+    <p>© Bravalle Engenharia &amp; Consultoria · Do campo à decisão.</p>
+    <p><a href="index.html">Voltar ao site</a></p>
+  </div>
+</footer>
+<script src="js/afiliados.js" defer></script>
+</body>
+</html>
